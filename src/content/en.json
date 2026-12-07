@@ -1,0 +1,138 @@
+{
+  "meta": {
+    "title": "Maya Yoga | Small-group yoga classes in Pardes Hanna",
+    "description": "Yoga in a home studio in Pardes Hanna, with no more than eight people in a class. Morning flow, gentle yoga for backs and one-to-one sessions."
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Cards and recordings",
+    "services": "Classes",
+    "about": "About",
+    "contact": "Contact",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "language": "עברית",
+    "what": "The studio",
+    "who": "Who it's for",
+    "offer": "Classes",
+    "proof": "Students",
+    "questions": "Questions"
+  },
+  "hero": {
+    "promise": "Yoga at your own pace, in a class small enough to know your name",
+    "sub": "A home studio in Pardes Hanna with no more than eight mats on the floor. You get corrected, you get noticed, and you leave with a body that feels a little more like yours.",
+    "button": "Book a trial class"
+  },
+  "what": {
+    "title": "A small studio, on purpose",
+    "body": [
+      "Maya Yoga is a home studio with a wooden floor, a garden outside the window and room for eight people. That is the whole idea: in a class this size I can see how each person moves and adjust the practice to them.",
+      "Classes combine steady Vinyasa flow with slow, careful work on alignment and breathing. Each one ends with ten quiet minutes of rest, and nobody rushes you out of the door."
+    ]
+  },
+  "who": {
+    "title": "Who comes here",
+    "body": "Most of my students are not flexible and did not grow up doing sports. They come because something in their body or their week asked for attention.",
+    "needs": [
+      "You sit at a desk all day and your back lets you know",
+      "You tried a big gym class and got lost in the back row",
+      "You are coming back to movement after an injury or a birth",
+      "You want one hour in the week that belongs only to you"
+    ]
+  },
+  "reasons": {
+    "title": "Why people stay",
+    "items": [
+      { "title": "Eight people, not thirty", "body": "Every class has a fixed limit, so there is always time to correct a posture or offer an easier version." },
+      { "title": "A teacher who remembers", "body": "I know which shoulder bothers you and what we worked on last week, and the class picks up from there." },
+      { "title": "No pressure to perform", "body": "Nobody here is trying to reach a handstand by summer. You work with the body you brought today." },
+      { "title": "A fixed weekly rhythm", "body": "The same days and the same hours all year, so the practice becomes part of your week." }
+    ]
+  },
+  "offers": {
+    "title": "Classes and ways to join",
+    "products_title": "Cards and recordings",
+    "services_title": "Classes",
+    "items": [
+      {
+        "id": "morning-flow",
+        "kind": "service",
+        "name": "Morning flow",
+        "description": "A 75-minute Vinyasa class that wakes the body up gently. Sunday, Tuesday and Thursday at 7:00, up to eight people.",
+        "price": "₪65 a class"
+      },
+      {
+        "id": "gentle-back",
+        "kind": "service",
+        "name": "Gentle yoga for backs",
+        "description": "Slow work on the back, hips and shoulders, with props and plenty of time. Monday and Wednesday at 18:30.",
+        "price": "₪65 a class"
+      },
+      {
+        "id": "one-to-one",
+        "kind": "service",
+        "name": "One-to-one session",
+        "description": "An hour built around one person: a first step into yoga, recovery after an injury, or a practice to take home.",
+        "price": "₪240 for 60 minutes"
+      },
+      {
+        "id": "ten-class-card",
+        "kind": "product",
+        "name": "Ten-class card",
+        "description": "Ten group classes of any kind, to use within four months. You can share the card with a partner.",
+        "price": "₪550"
+      },
+      {
+        "id": "home-recordings",
+        "kind": "product",
+        "name": "Home practice recordings",
+        "description": "Twelve recorded classes of 25 minutes each, for the weeks when you cannot make it to the studio.",
+        "price": "₪180"
+      }
+    ]
+  },
+  "proof": {
+    "title": "What students say",
+    "items": [
+      { "quote": "I arrived with a lower back that hurt every morning. After three months I notice the days it doesn't.", "by": "Noa, software developer" },
+      { "quote": "It's the only class I've been to where the teacher noticed I was holding my breath.", "by": "Itai, father of three" },
+      { "quote": "I'm 62 and I was sure yoga was not for me. Maya found a way into every pose.", "by": "Rachel, retired teacher" }
+    ]
+  },
+  "questions": {
+    "title": "Good questions",
+    "items": [
+      { "q": "I've never done yoga. Can I join?", "a": "Yes. Most people start exactly like that. Come to a trial class, and tell me beforehand about any injury or pain." },
+      { "q": "What should I bring?", "a": "Comfortable clothes and a bottle of water. Mats, blocks and blankets are waiting in the studio." },
+      { "q": "What if I miss a class?", "a": "Let me know up to six hours before and the class stays on your card. You can also make it up on another day that week." },
+      { "q": "Is there parking?", "a": "Yes, free parking along the street, and the train station is a ten-minute walk away." }
+    ]
+  },
+  "about": {
+    "title": "About Maya",
+    "body": [
+      "I'm Maya Levi. I have been teaching yoga for eleven years, after training in Vinyasa and yoga therapy and spending a long time learning how different bodies really move.",
+      "I opened the studio at home in 2019 because I wanted to teach the way I like to learn: slowly, in a small group, with a teacher who sees you."
+    ]
+  },
+  "contact": {
+    "title": "Come for a trial class",
+    "body": "Tell me a little about yourself and which class you'd like to try. I answer within a day, and the first class costs ₪40.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "message": "Message",
+      "send": "Send",
+      "sending": "Sending…",
+      "sent": "Thank you. I'll be in touch within a day.",
+      "failed": "That didn't send. Try again, or write to me directly.",
+      "consent": "I'll use your details only to get back to you."
+    }
+  },
+  "footer": {
+    "rights": "© {year} Maya Yoga. All rights reserved.",
+    "privacy": "Privacy"
+  },
+  "privacy": { "title": "Privacy" }
+}

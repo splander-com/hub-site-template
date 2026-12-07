@@ -1,0 +1,9 @@
+{
+  "Heebo": { "package": "@fontsource/heebo", "regular": 400, "bold": 700, "heading": 800, "hebrew": true, "generic": "sans-serif" },
+  "Rubik": { "package": "@fontsource/rubik", "regular": 400, "bold": 700, "heading": 700, "hebrew": true, "generic": "sans-serif" },
+  "Assistant": { "package": "@fontsource/assistant", "regular": 400, "bold": 700, "heading": 800, "hebrew": true, "generic": "sans-serif" },
+  "Frank Ruhl Libre": { "package": "@fontsource/frank-ruhl-libre", "regular": 400, "bold": 700, "heading": 700, "hebrew": true, "generic": "serif" },
+  "Secular One": { "package": "@fontsource/secular-one", "regular": 400, "bold": 400, "heading": 400, "hebrew": true, "generic": "sans-serif" },
+  "Inter": { "package": "@fontsource/inter", "regular": 400, "bold": 700, "heading": 800, "hebrew": false, "generic": "sans-serif" },
+  "Playfair Display": { "package": "@fontsource/playfair-display", "regular": 400, "bold": 700, "heading": 700, "hebrew": false, "generic": "serif" }
+}

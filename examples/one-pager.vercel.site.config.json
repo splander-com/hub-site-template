@@ -1,0 +1,54 @@
+{
+  "name": "Maya Yoga",
+  "kind": "one_pager",
+  "languages": [
+    "en",
+    "he"
+  ],
+  "site": "https://maya-yoga.vercel.app",
+  "base": "/",
+  "noindex": true,
+  "pages": [
+    "home",
+    "products",
+    "services",
+    "about",
+    "contact"
+  ],
+  "palette": {
+    "primary": "#2f5d50",
+    "accent": "#e9a23b",
+    "secondary": "#eef4ef",
+    "background": "#fffdf9",
+    "text": "#1d2a26"
+  },
+  "fonts": {
+    "heading": "Frank Ruhl Libre",
+    "body": "Assistant"
+  },
+  "logo": null,
+  "share_image": null,
+  "action": {
+    "kind": "contact",
+    "url": null
+  },
+  "form": {
+    "endpoint": "https://hub.example.com/api/forms/maya-yoga"
+  },
+  "contact": {
+    "email": "maya@mayayoga.example",
+    "phone": "+972 50 123 4567",
+    "address": "12 HaAlon St, Pardes Hanna",
+    "social": [
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/mayayoga.example"
+      },
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/mayayoga.example"
+      }
+    ]
+  },
+  "privacy": true
+}

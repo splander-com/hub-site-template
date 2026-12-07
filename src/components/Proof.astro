@@ -1,0 +1,38 @@
+---
+import { hasItems } from '../lib/content';
+import type { Content } from '../lib/types';
+
+interface Props {
+  t: Content;
+  id?: string;
+  tint?: boolean;
+}
+
+const { t, id, tint = false } = Astro.props;
+const proof = t.proof;
+---
+
+{
+  hasItems(proof) && (
+    <section id={id} class:list={['section', { 'section--tint': tint }]}>
+      <div class="wrap">
+        <h2 class="section__title">{proof!.title}</h2>
+        <ul class="quotes">
+          {proof!.items.map((item) => (
+            <li>
+              <figure class="quote">
+                <svg class="quote__mark" viewBox="0 0 32 24" width="32" height="24" aria-hidden="true" focusable="false">
+                  <path d="M0 24V13.6C0 6 4.3 1.2 12.4 0l1.2 3.6C9.4 4.8 7.3 7.3 7 11h6v13H0Zm18 0V13.6C18 6 22.3 1.2 30.4 0l1.2 3.6c-4.2 1.2-6.3 3.7-6.6 7.4h6v13H18Z" />
+                </svg>
+                <blockquote>
+                  <p>{item.quote}</p>
+                </blockquote>
+                <figcaption>{item.by}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

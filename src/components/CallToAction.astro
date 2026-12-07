@@ -1,0 +1,22 @@
+---
+// A coloured band that repeats the site's one action.
+import ActionButton from './ActionButton.astro';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<section class="band">
+  <div class="wrap band__inner">
+    <div>
+      <h2 class="band__title">{t.contact?.title ?? t.hero.promise}</h2>
+      {t.contact?.body && <p class="band__body">{t.contact.body}</p>}
+    </div>
+    <ActionButton lang={lang} label={t.hero.button} inverse />
+  </div>
+</section>

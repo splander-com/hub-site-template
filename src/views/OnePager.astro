@@ -1,0 +1,28 @@
+---
+// one_pager: one scrolling page. The menu jumps between these sections.
+import Contact from '../components/Contact.astro';
+import Gallery from '../components/Gallery.astro';
+import Hero from '../components/Hero.astro';
+import Offers from '../components/Offers.astro';
+import Proof from '../components/Proof.astro';
+import Questions from '../components/Questions.astro';
+import What from '../components/What.astro';
+import Who from '../components/Who.astro';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<Hero lang={lang} t={t} />
+<What t={t} id="what" />
+<Who t={t} id="who" tint />
+<Offers lang={lang} t={t} id="offer" mode="grouped" />
+<Gallery t={t} />
+<Proof t={t} id="proof" tint />
+<Questions t={t} id="questions" />
+<Contact lang={lang} t={t} id="contact" tint />

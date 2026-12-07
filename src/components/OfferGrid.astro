@@ -1,0 +1,33 @@
+---
+import Picture from './Picture.astro';
+import type { Offer } from '../lib/types';
+
+interface Props {
+  items: Offer[];
+  /** A plain list without pictures, for the landing page. */
+  compact?: boolean;
+  /** Heading level of each offer's name. */
+  level?: 'h2' | 'h3' | 'h4';
+}
+
+const { items, compact = false, level: Heading = 'h3' } = Astro.props;
+---
+
+<ul class:list={['offers', { 'offers--compact': compact }]}>
+  {
+    items.map((offer) => (
+      <li class="offer" id={`offer-${offer.id}`}>
+        {offer.image && !compact && (
+          <div class="offer__media">
+            <Picture image={offer.image} where={`offers.items "${offer.id}"`} />
+          </div>
+        )}
+        <div class="offer__body">
+          <Heading class="offer__name">{offer.name}</Heading>
+          <p class="offer__description">{offer.description}</p>
+          {offer.price && <p class="offer__price">{offer.price}</p>}
+        </div>
+      </li>
+    ))
+  }
+</ul>

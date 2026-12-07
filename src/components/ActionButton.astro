@@ -1,0 +1,16 @@
+---
+// The site's one action: its own contact section, or a link out to book / open the app.
+import { action } from '../lib/content';
+import type { Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  label: string;
+  inverse?: boolean;
+}
+
+const { lang, label, inverse = false } = Astro.props;
+const { href, external } = action(lang);
+---
+
+<a class:list={['button', { 'button--inverse': inverse }]} href={href} rel={external ? 'noopener' : undefined}>{label}</a>

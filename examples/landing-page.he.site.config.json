@@ -1,0 +1,41 @@
+{
+  "name": "מאיה יוגה",
+  "kind": "landing_page",
+  "languages": [
+    "he"
+  ],
+  "site": "https://maya-yoga-landing.vercel.app",
+  "base": "/",
+  "noindex": false,
+  "pages": [
+    "home",
+    "products",
+    "services",
+    "about",
+    "contact"
+  ],
+  "palette": {
+    "primary": "#7c2d5a",
+    "accent": "#f2b84b",
+    "background": "#fffaf5",
+    "text": "#2a1a22"
+  },
+  "fonts": {
+    "heading": "Secular One",
+    "body": "Heebo"
+  },
+  "logo": null,
+  "share_image": null,
+  "action": {
+    "kind": "waitlist",
+    "url": null
+  },
+  "form": {
+    "endpoint": "https://hub.example.com/api/forms/maya-yoga"
+  },
+  "contact": {
+    "email": "maya@mayayoga.example",
+    "phone": "+972 50 123 4567"
+  },
+  "privacy": true
+}

@@ -1,0 +1,567 @@
+/* The sections of a page: hero, text sections, offers, quotes, questions, contact, form. */
+
+/* Hero. Carried by colour and type; a picture is optional. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding-block: clamp(4rem, 2rem + 9vw, 9rem);
+  background: var(--color-surface);
+}
+
+.hero::before,
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  aspect-ratio: 1;
+}
+
+.hero::before {
+  inset-block-start: -35%;
+  inset-inline-end: -12%;
+  inline-size: min(46rem, 80vw);
+  background: color-mix(in srgb, var(--color-primary) 13%, transparent);
+}
+
+.hero::after {
+  inset-block-end: -7rem;
+  inset-inline-end: 9%;
+  inline-size: clamp(9rem, 20vw, 16rem);
+  background: color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+.hero__inner {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.hero__text {
+  max-inline-size: 46rem;
+}
+
+.hero__promise {
+  font-size: clamp(2.3rem, 1.3rem + 4.4vw, 4.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+:lang(he) .hero__promise {
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+.hero__sub {
+  max-inline-size: 38rem;
+  margin-block-start: 1.5rem;
+  font-size: 1.15em;
+}
+
+.hero .button {
+  margin-block-start: 2.25rem;
+}
+
+.hero__media img {
+  inline-size: 100%;
+  max-block-size: 34rem;
+  border-radius: calc(var(--radius) * 1.4);
+  object-fit: cover;
+}
+
+@media (min-width: 56rem) {
+  .hero--with-image .hero__inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  .hero--with-image .hero__promise {
+    font-size: clamp(2.3rem, 1rem + 3.4vw, 3.75rem);
+  }
+}
+
+/* Sections */
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--tint {
+  background: var(--color-surface);
+}
+
+/* The first section of an inner page stands in for a hero. */
+.section--first {
+  padding-block-start: clamp(3rem, 1.5rem + 5vw, 5.5rem);
+}
+
+.section--gallery {
+  padding-block-start: 0;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+}
+
+h1.section__title {
+  font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.5rem);
+}
+
+.section__title::before {
+  content: '';
+  display: block;
+  inline-size: 3rem;
+  block-size: 0.3rem;
+  margin-block-end: 1.25rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.section__title + * {
+  margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.split > .section__title + * {
+  margin-block-start: 0;
+}
+
+@media (min-width: 56rem) {
+  .split > .prose,
+  .split > .checklist {
+    padding-block-start: 1.55rem; /* lines the text up with the title, below its accent bar */
+  }
+}
+
+.section__intro {
+  font-size: 1.08em;
+}
+
+.section__intro + *,
+.section__action {
+  margin-block-start: 1.5rem;
+}
+
+.section__subtitle {
+  margin-block: 2.75rem 1.25rem;
+  font-size: 1.3rem;
+}
+
+.section__more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  margin-block-start: 2rem;
+}
+
+.link-more {
+  font-weight: var(--weight-bold);
+}
+
+/* Who it's for: a checklist */
+
+.checklist {
+  display: grid;
+  gap: 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+.checklist li {
+  position: relative;
+  padding: 1rem 1.25rem;
+  padding-inline-start: 3.5rem;
+  border-radius: var(--radius-small);
+  background: var(--color-background);
+  border: 1px solid var(--color-line);
+}
+
+.checklist li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 1.1rem;
+  inset-inline-start: 1.1rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.checklist li::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 1.45rem;
+  inset-inline-start: 1.65rem;
+  inline-size: 0.4rem;
+  block-size: 0.7rem;
+  border: solid var(--color-on-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* Reasons: numbered cards */
+
+.reasons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: reason;
+}
+
+.reason {
+  padding: 1.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  counter-increment: reason;
+}
+
+.reason::before {
+  content: counter(reason);
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-block-end: 1.25rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  line-height: 1;
+}
+
+.reason__title {
+  margin-block-end: 0.5rem;
+  font-size: 1.2rem;
+}
+
+/* Offers */
+
+.offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.offer {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  scroll-margin-block-start: 6rem;
+}
+
+.offer__media img {
+  inline-size: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.offer__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1.6rem;
+  border-block-start: 0.3rem solid var(--color-primary);
+}
+
+.offer__media + .offer__body {
+  border-block-start: 0;
+}
+
+.offer__name {
+  font-size: 1.25rem;
+}
+
+.offer__price {
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+  font-weight: var(--weight-bold);
+}
+
+/* The landing page lists offers plainly: name and description, price at the end of the row. */
+.offers--compact {
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-block-start: 1px solid var(--color-line);
+}
+
+.offers--compact .offer {
+  border: 0;
+  border-block-end: 1px solid var(--color-line);
+  border-radius: 0;
+  background: none;
+}
+
+.offers--compact .offer__body {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding: 1.4rem 0;
+  border: 0;
+}
+
+.offers--compact .offer__price {
+  margin: 0;
+  padding: 0;
+}
+
+@media (min-width: 40rem) {
+  .offers--compact .offer__body {
+    grid-template-columns: 1fr auto;
+  }
+
+  .offers--compact .offer__price {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
+
+/* Proof: quotes */
+
+.quotes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.quote {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  block-size: 100%;
+  padding: 1.9rem;
+  border-radius: var(--radius);
+  background: var(--color-background);
+  border: 1px solid var(--color-line);
+}
+
+.quote__mark {
+  fill: var(--color-accent);
+}
+
+.quote blockquote {
+  font-size: 1.1em;
+  line-height: 1.55;
+}
+
+.quote figcaption {
+  margin-block-start: auto;
+  color: var(--color-muted);
+  font-size: 0.92em;
+  font-weight: var(--weight-bold);
+}
+
+/* Questions */
+
+.questions {
+  border-block-start: 1px solid var(--color-line);
+}
+
+.question {
+  border-block-end: 1px solid var(--color-line);
+}
+
+.question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+  font-weight: var(--weight-bold);
+  font-size: 1.08em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.question summary::-webkit-details-marker {
+  display: none;
+}
+
+.question summary::after {
+  content: '';
+  flex: none;
+  inline-size: 1rem;
+  block-size: 1rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: transform 0.2s ease;
+}
+
+.question[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.question p {
+  max-inline-size: 40rem;
+  padding-block-end: 1.5rem;
+}
+
+/* Pictures */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery img {
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.gallery--people {
+  margin-block-start: 3rem;
+}
+
+.gallery--people img {
+  aspect-ratio: 4 / 5;
+}
+
+/* Contact */
+
+.details {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 1.75rem;
+  padding: 0;
+  list-style: none;
+  font-weight: var(--weight-bold);
+}
+
+.details a {
+  display: inline-block;
+}
+
+.details--compact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.75rem;
+  margin: 0;
+  font-weight: inherit;
+}
+
+.form {
+  display: grid;
+  gap: 1.1rem;
+  padding: clamp(1.4rem, 3.5vw, 2.25rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+  box-shadow: 0 1.5rem 3rem -2rem color-mix(in srgb, var(--color-text) 35%, transparent);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.field label {
+  font-size: 0.95em;
+  font-weight: var(--weight-bold);
+}
+
+.field input,
+.field textarea {
+  inline-size: 100%;
+  padding: 0.8rem 1rem;
+  border: 1.5px solid var(--color-field);
+  border-radius: var(--radius-small);
+  background: var(--color-background);
+  color: inherit;
+  font: inherit;
+}
+
+/* Email and phone are typed left to right, but sit on the reading side of a Hebrew form. */
+[dir='rtl'] .field input[dir='ltr'] {
+  text-align: end;
+}
+
+.field textarea {
+  min-block-size: 8rem;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline-offset: 1px;
+  border-color: var(--color-text);
+}
+
+.form .button {
+  justify-self: start;
+  margin-block-start: 0.4rem;
+}
+
+.form__consent {
+  color: var(--color-muted);
+  font-size: 0.88em;
+}
+
+.form__consent a {
+  margin-inline-start: 0.35em;
+}
+
+.form__status:empty {
+  display: none;
+}
+
+.form__status {
+  padding: 0.9rem 1.1rem;
+  border-inline-start: 0.3rem solid var(--color-primary);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  font-weight: var(--weight-bold);
+}
+
+.form__status[data-state='failed'] {
+  border-inline-start-color: var(--color-text);
+}
+
+/* The closing band */
+
+.band {
+  padding-block: clamp(3rem, 2rem + 5vw, 5.5rem);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.band__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.75rem 3rem;
+}
+
+.band__inner > div {
+  flex: 1 1 24rem;
+  max-inline-size: 40rem;
+}
+
+.band__title {
+  font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+}
+
+.band__body {
+  margin-block-start: 0.75rem;
+}
+
+.band :focus-visible {
+  outline-color: var(--color-on-primary);
+}

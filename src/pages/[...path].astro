@@ -1,0 +1,44 @@
+---
+// The only page route. It builds every page of every language from site.config.json:
+// the main language at "/", the second at "/<lang>/".
+import Base from '../layouts/Base.astro';
+import { content, sitePages } from '../lib/content';
+import { site } from '../lib/site';
+import { pagePath } from '../lib/url';
+import type { Lang, PageId } from '../lib/types';
+import AboutPage from '../views/AboutPage.astro';
+import ContactPage from '../views/ContactPage.astro';
+import Home from '../views/Home.astro';
+import Landing from '../views/Landing.astro';
+import OffersPage from '../views/OffersPage.astro';
+import OnePager from '../views/OnePager.astro';
+import PrivacyPage from '../views/PrivacyPage.astro';
+
+export function getStaticPaths() {
+  return site.languages.flatMap((lang) =>
+    sitePages().map((page) => ({
+      // "/he/about/" → "he/about"; the home page of the main language has no path at all.
+      params: { path: pagePath(lang, page).replace(/^\/|\/$/g, '') || undefined },
+      props: { lang, page },
+    })),
+  );
+}
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const t = content(lang);
+---
+
+<Base lang={lang} page={page} t={t}>
+  {page === 'home' && site.kind === 'one_pager' && <OnePager lang={lang} t={t} />}
+  {page === 'home' && site.kind === 'landing_page' && <Landing lang={lang} t={t} />}
+  {page === 'home' && site.kind === 'full_site' && <Home lang={lang} t={t} />}
+  {(page === 'products' || page === 'services') && <OffersPage lang={lang} t={t} page={page} />}
+  {page === 'about' && <AboutPage lang={lang} t={t} />}
+  {page === 'contact' && <ContactPage lang={lang} t={t} />}
+  {page === 'privacy' && <PrivacyPage lang={lang} t={t} />}
+</Base>

@@ -1,0 +1,75 @@
+---
+import 'virtual:site-fonts';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/sections.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { displayName, pageDescription, pageTitle } from '../lib/content';
+import { jsonLd } from '../lib/seo';
+import { direction, mainLanguage, site } from '../lib/site';
+import { themeCss } from '../lib/theme';
+import { absolute, pagePath, url } from '../lib/url';
+import type { Content, Lang, PageId } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+  t: Content;
+}
+
+const { lang, page, t } = Astro.props;
+const title = pageTitle(t, page);
+const description = pageDescription(t, page);
+const canonical = absolute(pagePath(lang, page));
+const shareImage = site.share_image ? absolute(site.share_image) : null;
+const locale = { en: 'en_US', he: 'he_IL' }[lang];
+---
+
+<!doctype html>
+<html lang={lang} dir={direction(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    {
+      site.languages.length > 1 && (
+        <>
+          {site.languages.map((l) => <link rel="alternate" hreflang={l} href={absolute(pagePath(l, page))} />)}
+          <link rel="alternate" hreflang="x-default" href={absolute(pagePath(mainLanguage, page))} />
+        </>
+      )
+    }
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta name="theme-color" content={site.palette.background} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={displayName(t)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale} />
+    {shareImage && <meta property="og:image" content={shareImage} />}
+    <meta name="twitter:card" content={shareImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {shareImage && <meta name="twitter:image" content={shareImage} />}
+
+    <style is:inline set:html={themeCss()} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script is:inline type="application/ld+json" set:html={jsonLd(lang, page, t)} />
+  </head>
+  <body class={`kind-${site.kind}`}>
+    <a class="skip-link" href="#main">{t.nav.skip ?? 'Skip to content'}</a>
+    <Header lang={lang} page={page} t={t} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} page={page} t={t} />
+  </body>
+</html>

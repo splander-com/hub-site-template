@@ -1,0 +1,232 @@
+/*
+ * Base: reset, type, layout primitives, buttons, focus.
+ * Colours and fonts arrive as custom properties from site.config.json (src/lib/theme.ts).
+ * Only logical properties (inline / block) are used, so Hebrew (RTL) needs no overrides.
+ */
+
+:root {
+  --color-muted: color-mix(in srgb, var(--color-text) 80%, var(--color-background));
+  --color-line: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --color-field: color-mix(in srgb, var(--color-text) 55%, var(--color-background));
+  --radius: 1.25rem;
+  --radius-small: 0.75rem;
+  --space-section: clamp(3.5rem, 2rem + 6vw, 7rem);
+  --wrap: 72rem;
+  --wrap-narrow: 46rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block-start: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--weight-heading);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol,
+figure,
+blockquote {
+  margin: 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  block-size: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration-color: var(--color-primary);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+strong,
+b {
+  font-weight: var(--weight-bold);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Layout */
+
+.wrap {
+  inline-size: 100%;
+  max-inline-size: var(--wrap);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 0.5rem + 3.5vw, 2.5rem);
+}
+
+.wrap--narrow {
+  max-inline-size: var(--wrap-narrow);
+}
+
+.split {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-small);
+  background: var(--color-text);
+  color: var(--color-background);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+
+.skip-link:focus {
+  transform: none;
+  outline-color: var(--color-background);
+  outline-offset: -6px;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 3.25rem;
+  padding: 0.75rem 1.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 0.6rem 1.4rem -0.7rem color-mix(in srgb, var(--color-primary) 80%, transparent);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.9rem 1.6rem -0.7rem color-mix(in srgb, var(--color-primary) 80%, transparent);
+}
+
+.button:active {
+  transform: none;
+}
+
+.button[disabled] {
+  opacity: 0.7;
+  cursor: progress;
+  transform: none;
+}
+
+.button--inverse {
+  background: var(--color-on-primary);
+  color: var(--color-primary);
+  box-shadow: none;
+}
+
+/* Running text */
+
+.prose > * + * {
+  margin-block-start: 1.1em;
+}
+
+.prose h2 {
+  margin-block-start: 2.2em;
+  font-size: 1.35rem;
+}
+
+.prose--lead {
+  font-size: 1.12em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}

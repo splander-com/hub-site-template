@@ -1,0 +1,36 @@
+---
+import ContactDetails from './ContactDetails.astro';
+import { displayName } from '../lib/content';
+import { site } from '../lib/site';
+import { pageUrl } from '../lib/url';
+import type { Content, Lang, PageId } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+const landing = site.kind === 'landing_page';
+const rights = (t.footer?.rights ?? `© {year} ${displayName(t)}`).replace('{year}', String(new Date().getFullYear()));
+const hasDetails = Boolean(site.contact.email || site.contact.phone || site.contact.address || site.contact.social.length);
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    {
+      // A landing page keeps only the privacy link and the rights line.
+      !landing && (
+        <div class="site-footer__top">
+          <p class="site-footer__name">{displayName(t)}</p>
+          {hasDetails && <ContactDetails t={t} compact />}
+        </div>
+      )
+    }
+    <div class="site-footer__bottom">
+      <p>{rights}</p>
+      {site.privacy && <a href={pageUrl(lang, 'privacy')}>{t.footer?.privacy ?? t.privacy?.title ?? 'Privacy'}</a>}
+    </div>
+  </div>
+</footer>

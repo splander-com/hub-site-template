@@ -1,0 +1,30 @@
+---
+import ActionButton from './ActionButton.astro';
+import Picture from './Picture.astro';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+const { hero } = t;
+---
+
+<section class:list={['hero', { 'hero--with-image': hero.image }]}>
+  <div class="wrap hero__inner">
+    <div class="hero__text">
+      <h1 class="hero__promise">{hero.promise}</h1>
+      {hero.sub && <p class="hero__sub">{hero.sub}</p>}
+      <ActionButton lang={lang} label={hero.button} />
+    </div>
+    {
+      hero.image && (
+        <div class="hero__media">
+          <Picture image={hero.image} where="hero.image" eager />
+        </div>
+      )
+    }
+  </div>
+</section>

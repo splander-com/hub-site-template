@@ -1,0 +1,28 @@
+---
+import Picture from './Picture.astro';
+import type { Content } from '../lib/types';
+
+interface Props {
+  t: Content;
+  tint?: boolean;
+}
+
+const { t, tint = false } = Astro.props;
+const gallery = t.gallery ?? [];
+---
+
+{
+  gallery.length > 0 && (
+    <section class:list={['section', 'section--gallery', { 'section--tint': tint }]}>
+      <div class="wrap">
+        <ul class="gallery">
+          {gallery.map((image, index) => (
+            <li>
+              <Picture image={image} where={`gallery[${index}]`} />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}

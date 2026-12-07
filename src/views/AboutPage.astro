@@ -1,0 +1,20 @@
+---
+// full_site: the About page = about + who it's for.
+import About from '../components/About.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Gallery from '../components/Gallery.astro';
+import Who from '../components/Who.astro';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<About t={t} level="h1" />
+<Gallery t={t} />
+<Who t={t} tint />
+<CallToAction lang={lang} t={t} />

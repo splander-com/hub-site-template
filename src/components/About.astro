@@ -1,0 +1,40 @@
+---
+import Picture from './Picture.astro';
+import type { Content } from '../lib/types';
+
+interface Props {
+  t: Content;
+  id?: string;
+  tint?: boolean;
+  /** h1 when this section opens a page of its own. */
+  level?: 'h1' | 'h2';
+}
+
+const { t, id, tint = false, level: Heading = 'h2' } = Astro.props;
+const about = t.about;
+const images = about?.images ?? [];
+---
+
+{
+  about && (
+    <section id={id} class:list={['section', { 'section--tint': tint, 'section--first': Heading === 'h1' }]}>
+      <div class="wrap split">
+        <Heading class="section__title">{about.title}</Heading>
+        <div class="prose prose--lead">
+          {about.body.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+      {images.length > 0 && (
+        <div class="wrap">
+          <ul class="gallery gallery--people">
+            {images.map((image, index) => (
+              <li>
+                <Picture image={image} where={`about.images[${index}]`} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  )
+}

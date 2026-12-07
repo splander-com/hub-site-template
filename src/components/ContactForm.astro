@@ -1,0 +1,71 @@
+---
+// The contact form. It posts JSON with fetch; the request body is built in src/scripts/form.ts.
+import { site } from '../lib/site';
+import { pageUrl } from '../lib/url';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+const text = t.contact?.form ?? {};
+// A waitlist asks only for a name and an email. Phone and message are then sent empty.
+const waitlist = site.action.kind === 'waitlist';
+const needed = (['name', 'email', 'send', 'sending', 'sent', 'failed', ...(waitlist ? [] : ['phone', 'message'])] as const).filter(
+  (key) => !text[key as keyof typeof text],
+);
+if (needed.length > 0) {
+  throw new Error(`src/content/${lang}.json needs contact.form.${needed.join(', contact.form.')} because "form" is set in site.config.json.`);
+}
+---
+
+<form
+  class="form"
+  action={site.form!.endpoint}
+  method="post"
+  data-contact-form
+  data-endpoint={site.form!.endpoint}
+  data-language={lang}
+  data-sending={text.sending}
+  data-sent={text.sent}
+  data-failed={text.failed}
+>
+  <div class="field">
+    <label for="form-name">{text.name}</label>
+    <input id="form-name" name="name" type="text" autocomplete="name" required />
+  </div>
+  <div class="field">
+    <label for="form-email">{text.email}</label>
+    <input id="form-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr" required />
+  </div>
+  {
+    !waitlist && (
+      <>
+        <div class="field">
+          <label for="form-phone">{text.phone}</label>
+          <input id="form-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" />
+        </div>
+        <div class="field">
+          <label for="form-message">{text.message}</label>
+          <textarea id="form-message" name="message" rows="5" required />
+        </div>
+      </>
+    )
+  }
+  <button class="button" type="submit">{text.send}</button>
+  {
+    (text.consent || site.privacy) && (
+      <p class="form__consent">
+        {text.consent}
+        {site.privacy && <a href={pageUrl(lang, 'privacy')}>{t.footer?.privacy ?? t.privacy?.title ?? 'Privacy'}</a>}
+      </p>
+    )
+  }
+  <p class="form__status" role="status" aria-live="polite" tabindex="-1"></p>
+</form>
+
+<script>
+  import '../scripts/form.ts';
+</script>

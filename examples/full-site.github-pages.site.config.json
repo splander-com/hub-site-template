@@ -1,0 +1,54 @@
+{
+  "name": "Maya Yoga",
+  "kind": "full_site",
+  "languages": [
+    "en",
+    "he"
+  ],
+  "site": "https://splander-com.github.io",
+  "base": "/maya-yoga",
+  "noindex": false,
+  "pages": [
+    "home",
+    "products",
+    "services",
+    "about",
+    "contact"
+  ],
+  "palette": {
+    "primary": "#1d4ed8",
+    "accent": "#f59e0b",
+    "secondary": "#e0e7ff",
+    "background": "#ffffff",
+    "text": "#111827"
+  },
+  "fonts": {
+    "heading": "Rubik",
+    "body": "Heebo"
+  },
+  "logo": null,
+  "share_image": null,
+  "action": {
+    "kind": "book",
+    "url": "https://calendar.example.com/maya-yoga"
+  },
+  "form": {
+    "endpoint": "https://hub.example.com/api/forms/maya-yoga"
+  },
+  "contact": {
+    "email": "maya@mayayoga.example",
+    "phone": "+972 50 123 4567",
+    "address": "12 HaAlon St, Pardes Hanna",
+    "social": [
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/mayayoga.example"
+      },
+      {
+        "platform": "facebook",
+        "url": "https://www.facebook.com/mayayoga.example"
+      }
+    ]
+  },
+  "privacy": true
+}

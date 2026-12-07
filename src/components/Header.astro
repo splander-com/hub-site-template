@@ -1,0 +1,103 @@
+---
+import { displayName, hasItems } from '../lib/content';
+import { resolveImage } from '../lib/images';
+import { otherLanguage, site } from '../lib/site';
+import { pageUrl } from '../lib/url';
+import type { Content, Lang, PageId } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  page: PageId;
+  t: Content;
+}
+
+const { lang, page, t } = Astro.props;
+const other = otherLanguage(lang);
+const landing = site.kind === 'landing_page';
+
+let items: { href: string; label: string; current?: boolean }[] = [];
+if (site.kind === 'one_pager') {
+  // The menu jumps between the sections that are really on the page.
+  const sections: [string, string | false | undefined][] = [
+    ['what', t.what && (t.nav.what ?? t.what.title)],
+    ['who', t.who && (t.nav.who ?? t.who.title)],
+    ['offer', hasItems(t.offers) && (t.nav.offer ?? t.offers!.title)],
+    ['proof', hasItems(t.proof) && (t.nav.proof ?? t.proof!.title)],
+    ['questions', hasItems(t.questions) && (t.nav.questions ?? t.questions!.title)],
+    ['contact', t.contact && (t.nav.contact ?? t.contact.title)],
+  ];
+  items = sections.flatMap(([id, label]) => (label ? [{ href: pageUrl(lang, 'home', id), label }] : []));
+} else if (site.kind === 'full_site') {
+  items = site.pages.map((p) => ({ href: pageUrl(lang, p), label: t.nav[p] ?? p, current: p === page }));
+}
+
+const logo = site.logo ? await resolveImage({ src: site.logo, alt: displayName(t) }, 'site.config.json "logo"') : null;
+// A landing page has one goal: its logo is not a link. On its privacy page the logo leads back.
+const brandIsLink = !(landing && page === 'home');
+const Brand = brandIsLink ? 'a' : 'span';
+---
+
+<header class:list={['site-header', { 'site-header--static': landing }]} data-site-header>
+  <div class="wrap site-header__inner">
+    <Brand class="brand" href={brandIsLink ? pageUrl(lang, 'home') : undefined}>
+      {
+        logo ? (
+          <img class="brand__logo" src={logo.src} alt={logo.alt} width={logo.width} height={logo.height} />
+        ) : (
+          <span class="brand__name">{displayName(t)}</span>
+        )
+      }
+    </Brand>
+
+    {
+      items.length > 0 && (
+        <>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
+            <span class="menu-toggle__icon" aria-hidden="true" />
+            <span>{t.nav.menu ?? 'Menu'}</span>
+          </button>
+          <nav class="site-nav" id="site-menu" aria-label={t.nav.menu ?? 'Menu'}>
+            <ul>
+              {items.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={item.current ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </>
+      )
+    }
+
+    {
+      other && t.nav.language && (
+        <a class="language-link" href={pageUrl(other, page)} lang={other} hreflang={other}>
+          {t.nav.language}
+        </a>
+      )
+    }
+  </div>
+</header>
+
+<script>
+  // The mobile menu. Without JavaScript the menu is simply always open.
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  if (header && toggle) {
+    const setOpen = (open: boolean) => {
+      header.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
+    header.querySelectorAll('.site-nav a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.hasAttribute('data-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,45 @@
+---
+// Email, phone, address and social links from site.config.json. Shows only what is filled in.
+import { displayAddress } from '../lib/content';
+import { site } from '../lib/site';
+import type { Content } from '../lib/types';
+
+interface Props {
+  t: Content;
+  /** One wrapping row, for the footer. */
+  compact?: boolean;
+  /** Leave out links to other sites (landing page). */
+  noSocial?: boolean;
+}
+
+const { t, compact = false, noSocial = false } = Astro.props;
+const { email, phone, social } = site.contact;
+const address = displayAddress(t);
+const platformName = (platform: string) => platform.charAt(0).toUpperCase() + platform.slice(1);
+---
+
+<ul class:list={['details', { 'details--compact': compact }]}>
+  {
+    email && (
+      <li>
+        <a href={`mailto:${email}`} dir="ltr">{email}</a>
+      </li>
+    )
+  }
+  {
+    phone && (
+      <li>
+        <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} dir="ltr">{phone}</a>
+      </li>
+    )
+  }
+  {address && <li>{address}</li>}
+  {
+    !noSocial &&
+      social.map((entry) => (
+        <li>
+          <a href={entry.url} rel="noopener me">{platformName(entry.platform)}</a>
+        </li>
+      ))
+  }
+</ul>

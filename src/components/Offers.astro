@@ -1,0 +1,58 @@
+---
+import OfferGrid from './OfferGrid.astro';
+import { hasItems, offersOfKind, TEASER_SIZE } from '../lib/content';
+import { site } from '../lib/site';
+import { pageUrl } from '../lib/url';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+  id?: string;
+  tint?: boolean;
+  /**
+   * grouped: everything, products and services under their own titles (one-pager).
+   * compact: everything as a plain list (landing page).
+   * teaser: the first few, with links to the full pages (full-site home).
+   */
+  mode: 'grouped' | 'compact' | 'teaser';
+}
+
+const { lang, t, id, tint = false, mode } = Astro.props;
+const offers = t.offers;
+const products = offersOfKind(t, 'product');
+const services = offersOfKind(t, 'service');
+const twoGroups = mode === 'grouped' && products.length > 0 && services.length > 0;
+const more = (['services', 'products'] as const).filter(
+  (p) => site.pages.includes(p) && offersOfKind(t, p === 'products' ? 'product' : 'service').length > 0,
+);
+---
+
+{
+  hasItems(offers) && (
+    <section id={id} class:list={['section', { 'section--tint': tint }]}>
+      <div class="wrap">
+        <h2 class="section__title">{offers!.title}</h2>
+        {twoGroups ? (
+          <>
+            <h3 class="section__subtitle">{offers!.services_title ?? t.nav.services}</h3>
+            <OfferGrid items={services} level="h4" />
+            <h3 class="section__subtitle">{offers!.products_title ?? t.nav.products}</h3>
+            <OfferGrid items={products} level="h4" />
+          </>
+        ) : (
+          <OfferGrid items={mode === 'teaser' ? offers!.items.slice(0, TEASER_SIZE) : offers!.items} compact={mode === 'compact'} />
+        )}
+        {mode === 'teaser' && more.length > 0 && (
+          <p class="section__more">
+            {more.map((p) => (
+              <a class="link-more" href={pageUrl(lang, p)}>
+                {(p === 'products' ? offers!.products_title : offers!.services_title) ?? t.nav[p]}
+              </a>
+            ))}
+          </p>
+        )}
+      </div>
+    </section>
+  )
+}

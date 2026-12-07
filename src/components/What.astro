@@ -1,0 +1,25 @@
+---
+import type { Content } from '../lib/types';
+
+interface Props {
+  t: Content;
+  id?: string;
+  tint?: boolean;
+}
+
+const { t, id, tint = false } = Astro.props;
+const what = t.what;
+---
+
+{
+  what && (
+    <section id={id} class:list={['section', { 'section--tint': tint }]}>
+      <div class="wrap split">
+        <h2 class="section__title">{what.title}</h2>
+        <div class="prose prose--lead">
+          {what.body.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </section>
+  )
+}

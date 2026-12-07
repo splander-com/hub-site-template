@@ -1,0 +1,31 @@
+---
+import { hasItems } from '../lib/content';
+import type { Content } from '../lib/types';
+
+interface Props {
+  t: Content;
+  id?: string;
+  tint?: boolean;
+}
+
+const { t, id, tint = false } = Astro.props;
+const reasons = t.reasons;
+---
+
+{
+  hasItems(reasons) && (
+    <section id={id} class:list={['section', { 'section--tint': tint }]}>
+      <div class="wrap">
+        <h2 class="section__title">{reasons!.title}</h2>
+        <ol class="reasons">
+          {reasons!.items.map((item) => (
+            <li class="reason">
+              <h3 class="reason__title">{item.title}</h3>
+              <p>{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}

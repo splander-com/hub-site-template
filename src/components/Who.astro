@@ -1,0 +1,32 @@
+---
+import type { Content } from '../lib/types';
+
+interface Props {
+  t: Content;
+  id?: string;
+  tint?: boolean;
+}
+
+const { t, id, tint = false } = Astro.props;
+const who = t.who;
+---
+
+{
+  who && (
+    <section id={id} class:list={['section', { 'section--tint': tint }]}>
+      <div class="wrap split">
+        <div>
+          <h2 class="section__title">{who.title}</h2>
+          {who.body && <p class="section__intro">{who.body}</p>}
+        </div>
+        {
+          who.needs && who.needs.length > 0 && (
+            <ul class="checklist">
+              {who.needs.map((need) => <li>{need}</li>)}
+            </ul>
+          )
+        }
+      </div>
+    </section>
+  )
+}

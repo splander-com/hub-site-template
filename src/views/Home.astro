@@ -1,0 +1,29 @@
+---
+// full_site: the home page.
+import CallToAction from '../components/CallToAction.astro';
+import Contact from '../components/Contact.astro';
+import Hero from '../components/Hero.astro';
+import Offers from '../components/Offers.astro';
+import Proof from '../components/Proof.astro';
+import Reasons from '../components/Reasons.astro';
+import What from '../components/What.astro';
+import { action } from '../lib/content';
+import { site } from '../lib/site';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+// Without a Contact page, the contact section (and the form) sits at the end of the home page.
+const contactHere = !site.pages.includes('contact') && !action(lang).external && t.contact;
+---
+
+<Hero lang={lang} t={t} />
+<What t={t} />
+<Reasons t={t} tint />
+<Offers lang={lang} t={t} mode="teaser" />
+<Proof t={t} tint />
+{contactHere ? <Contact lang={lang} t={t} id="contact" /> : <CallToAction lang={lang} t={t} />}

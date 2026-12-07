@@ -1,0 +1,16 @@
+---
+// full_site: the Contact page = details + form, then the questions people ask first.
+import Contact from '../components/Contact.astro';
+import Questions from '../components/Questions.astro';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+---
+
+<Contact lang={lang} t={t} level="h1" />
+<Questions t={t} tint />

@@ -1,0 +1,185 @@
+/* Header, menu, language link, footer. */
+
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--color-background) 92%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-block-end: 1px solid var(--color-line);
+}
+
+/* A landing page has no menu, so its header scrolls away with the page. */
+.site-header--static {
+  position: static;
+}
+
+.site-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.75rem;
+  min-block-size: 4.5rem;
+  padding-block: 0.6rem;
+}
+
+.brand {
+  margin-inline-end: auto;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: var(--weight-heading);
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.brand__logo {
+  inline-size: auto;
+  block-size: 2.6rem;
+  max-inline-size: 12rem;
+  object-fit: contain;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: block;
+  padding-block: 0.55rem;
+  font-size: 0.97em;
+  text-decoration: none;
+  border-block-end: 2px solid transparent;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current='page'] {
+  border-block-end-color: var(--color-primary);
+}
+
+.site-nav a[aria-current='page'] {
+  font-weight: var(--weight-bold);
+}
+
+.language-link {
+  padding: 0.3rem 0.95rem;
+  border: 1px solid var(--color-field);
+  border-radius: 999px;
+  font-size: 0.92em;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.language-link:hover {
+  border-color: var(--color-text);
+}
+
+.menu-toggle {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  min-block-size: 2.75rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--color-field);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92em;
+  cursor: pointer;
+}
+
+.menu-toggle__icon {
+  inline-size: 1.1rem;
+  block-size: 0.75rem;
+  border-block: 2px solid currentColor;
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+@media (max-width: 51.99rem) {
+  .site-nav {
+    flex-basis: 100%;
+    order: 3;
+    padding-block-end: 0.5rem;
+  }
+
+  .language-link {
+    order: 1;
+  }
+
+  .menu-toggle {
+    order: 2;
+  }
+
+  /* With JavaScript the menu folds behind the button; without it, it stays open. */
+  .js .menu-toggle:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .js .site-nav {
+    display: none;
+  }
+
+  .js [data-open] .site-nav {
+    display: block;
+  }
+
+  .js .site-nav ul {
+    flex-direction: column;
+  }
+
+  .js .site-nav a {
+    padding-block: 0.8rem;
+    border-block-end: 1px solid var(--color-line);
+  }
+
+  .js .site-nav li:last-child a {
+    border-block-end: 0;
+  }
+}
+
+/* Footer */
+
+.site-footer {
+  padding-block: 3rem 2rem;
+  background: var(--color-text);
+  color: var(--color-background);
+  font-size: 0.95em;
+}
+
+.site-footer a {
+  text-decoration-color: currentColor;
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--color-background);
+}
+
+.site-footer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  padding-block-end: 2rem;
+  margin-block-end: 1.5rem;
+  border-block-end: 1px solid color-mix(in srgb, var(--color-background) 25%, transparent);
+}
+
+.site-footer__name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: var(--weight-heading);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+}

@@ -1,0 +1,28 @@
+---
+// Every content image goes through here: base path, size, alt text and lazy loading in one place.
+import { resolveImage } from '../lib/images';
+import type { Image } from '../lib/types';
+
+interface Props {
+  image: Image;
+  /** Where the image comes from, for a clear build error. */
+  where: string;
+  /** Above the fold (the hero): load at once. Everything else is lazy. */
+  eager?: boolean;
+  class?: string;
+}
+
+const { image, where, eager = false, class: className } = Astro.props;
+const resolved = await resolveImage(image, where);
+---
+
+<img
+  class={className}
+  src={resolved.src}
+  alt={resolved.alt}
+  width={resolved.width}
+  height={resolved.height}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+/>

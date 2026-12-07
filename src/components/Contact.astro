@@ -1,0 +1,42 @@
+---
+import ActionButton from './ActionButton.astro';
+import ContactDetails from './ContactDetails.astro';
+import ContactForm from './ContactForm.astro';
+import { action, hasForm } from '../lib/content';
+import { site } from '../lib/site';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+  id?: string;
+  tint?: boolean;
+  /** h1 when this section opens a page of its own. */
+  level?: 'h1' | 'h2';
+}
+
+const { lang, t, id, tint = false, level: Heading = 'h2' } = Astro.props;
+const contact = t.contact;
+const showForm = hasForm();
+const landing = site.kind === 'landing_page';
+---
+
+{
+  contact && (
+    <section id={id} class:list={['section', { 'section--tint': tint, 'section--first': Heading === 'h1' }]}>
+      <div class:list={['wrap', { split: showForm, 'wrap--narrow': !showForm }]}>
+        <div>
+          <Heading class="section__title">{contact.title}</Heading>
+          {contact.body && <p class="section__intro">{contact.body}</p>}
+          {action(lang).external && (
+            <p class="section__action">
+              <ActionButton lang={lang} label={t.hero.button} />
+            </p>
+          )}
+          <ContactDetails t={t} noSocial={landing} />
+        </div>
+        {showForm && <ContactForm lang={lang} t={t} />}
+      </div>
+    </section>
+  )
+}

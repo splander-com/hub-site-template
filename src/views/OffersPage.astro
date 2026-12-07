@@ -1,0 +1,25 @@
+---
+// full_site: the Products page or the Services page.
+import CallToAction from '../components/CallToAction.astro';
+import OfferGrid from '../components/OfferGrid.astro';
+import { offersOfKind } from '../lib/content';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+  page: 'products' | 'services';
+}
+
+const { lang, t, page } = Astro.props;
+const items = offersOfKind(t, page === 'products' ? 'product' : 'service');
+const title = (page === 'products' ? t.offers?.products_title : t.offers?.services_title) ?? t.nav[page] ?? t.offers?.title;
+---
+
+<section class="section section--first">
+  <div class="wrap">
+    <h1 class="section__title">{title}</h1>
+    <OfferGrid items={items} level="h2" />
+  </div>
+</section>
+<CallToAction lang={lang} t={t} />

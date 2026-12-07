@@ -1,0 +1,30 @@
+---
+// The privacy page: a fixed text (src/lib/privacy.ts) with the name and email filled in.
+import { displayName } from '../lib/content';
+import { privacyText } from '../lib/privacy';
+import { site } from '../lib/site';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+const text = privacyText(lang, { name: displayName(t), email: site.contact.email!, form: site.form !== null });
+---
+
+<section class="section section--first">
+  <div class="wrap wrap--narrow prose">
+    <h1 class="section__title">{t.privacy?.title ?? t.footer?.privacy ?? 'Privacy'}</h1>
+    <p>{text.intro}</p>
+    {
+      text.sections.map((section) => (
+        <>
+          <h2>{section.title}</h2>
+          {section.body.map((paragraph) => <p>{paragraph}</p>)}
+        </>
+      ))
+    }
+  </div>
+</section>

@@ -1,0 +1,29 @@
+{
+  "name": "hub-site-template",
+  "version": "1.0.0",
+  "description": "A static site template driven entirely by site.config.json and src/content/<lang>.json.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:site": "node scripts/check-site.mjs",
+    "check:examples": "node scripts/check-examples.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource/assistant": "^5.3.1",
+    "@fontsource/frank-ruhl-libre": "^5.3.1",
+    "@fontsource/heebo": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/rubik": "^5.3.1",
+    "@fontsource/secular-one": "^5.3.1",
+    "astro": "^7.4.14"
+  }
+}
