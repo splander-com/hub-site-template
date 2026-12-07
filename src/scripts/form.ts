@@ -1,32 +1,41 @@
 // Sends the contact form as JSON to the endpoint in site.config.json ("form.endpoint").
 // No third-party code, no cookies.
 
-export interface FormPayload {
-  name: string;
-  email: string;
-  phone: string;
-  message: string;
-  language: string;
-  page: string;
-}
+/** What Splander Hub's form endpoint accepts. A field it doesn't know is refused, so nothing else may be sent. */
+export type FormPayload = Partial<Record<
+  | 'name' | 'email' | 'phone' | 'message'
+  | 'utm_source' | 'utm_medium' | 'utm_campaign' | 'utm_term' | 'utm_content' | 'gclid' | 'fbclid'
+  | 'page' | 'referrer' | 'submission_id',
+  string
+>>;
+
+const TRACKING = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'] as const;
 
 /**
  * THE REQUEST BODY IS BUILT HERE, AND ONLY HERE.
- * To rename a field or add one for the receiving endpoint, change this function.
- * `phone` and `message` are empty strings when the form has no such field (a waitlist).
+ * It carries the form's filled fields, the page's address, the referrer, the campaign tags of the link the visitor
+ * came by, and an id that lets the endpoint ignore a repeat of the same submission. Empty values are left out.
  */
-export function buildPayload(form: HTMLFormElement): FormPayload {
+export function buildPayload(form: HTMLFormElement, submissionId: string): FormPayload {
   const data = new FormData(form);
-  const field = (name: string) => String(data.get(name) ?? '').trim();
-  return {
-    name: field('name'),
-    email: field('email'),
-    phone: field('phone'),
-    message: field('message'),
-    language: form.dataset.language ?? document.documentElement.lang,
-    page: window.location.pathname,
+  const query = new URLSearchParams(window.location.search);
+  const payload: FormPayload = {};
+  const put = (key: keyof FormPayload, value: string | null | undefined, max = 2000) => {
+    const text = (value ?? '').trim().slice(0, max);
+    if (text) payload[key] = text;
   };
+  for (const name of ['name', 'email', 'phone', 'message'] as const) put(name, String(data.get(name) ?? ''), 5000);
+  for (const key of TRACKING) put(key, query.get(key), key === 'gclid' || key === 'fbclid' ? 500 : 200);
+  put('page', window.location.origin + window.location.pathname);
+  put('referrer', document.referrer);
+  payload.submission_id = submissionId;
+  return payload;
 }
+
+const newId = () => (typeof crypto.randomUUID === 'function'
+  ? crypto.randomUUID()
+  : '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, (c) =>
+    (Number(c) ^ (crypto.getRandomValues(new Uint8Array(1))[0]! & (15 >> (Number(c) / 4)))).toString(16)));
 
 function connect(form: HTMLFormElement) {
   const status = form.querySelector<HTMLElement>('.form__status');
@@ -34,6 +43,10 @@ function connect(form: HTMLFormElement) {
   const endpoint = form.dataset.endpoint;
   if (!status || !button || !endpoint) return;
   const label = button.textContent ?? '';
+  // One id per filled form: pressing Send twice, or trying again after a failure, is one submission.
+  let submissionId = newId();
+  // The form needs this script, so it is shown only once the script runs (ContactForm.astro hides it).
+  form.hidden = false;
 
   const say = (state: 'sent' | 'failed' | '', text = '') => {
     status.textContent = text;
@@ -49,11 +62,12 @@ function connect(form: HTMLFormElement) {
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(buildPayload(form)),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(buildPayload(form, submissionId)),
       });
       if (!response.ok) throw new Error(`The form endpoint answered ${response.status}`);
       form.reset();
+      submissionId = newId();
       say('sent', form.dataset.sent);
     } catch {
       say('failed', form.dataset.failed);

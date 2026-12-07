@@ -216,13 +216,17 @@ Under a base path `robots.txt` is served at `/<repo>/robots.txt`, where search e
   and a JSON `POST` with `fetch` to `form.endpoint`:
 
   ```json
-  { "name": "…", "email": "…", "phone": "…", "message": "…", "language": "he", "page": "/he/" }
+  { "name": "…", "email": "…", "phone": "…", "message": "…",
+    "page": "https://example.com/he/", "referrer": "…", "utm_source": "…", "submission_id": "<uuid>" }
   ```
 
-  The body is built in one function, `buildPayload` in `src/scripts/form.ts`. Change field names there. `page`
-  is the path of the page the form was sent from. Any 2xx answer shows `contact.form.sent`; anything else shows
-  `contact.form.failed`. The endpoint has to allow cross-origin JSON posts (CORS) from the site's address.
-  Without JavaScript the browser posts the form to the same address as an ordinary form.
+  This is the shape Splander Hub's form endpoint accepts, and it refuses a field it doesn't know, so send nothing
+  else. Empty values are left out. `page` is the address of the page the form was sent from, `referrer` and the
+  `utm_*`, `gclid` and `fbclid` values come from the visit, and `submission_id` lets the endpoint ignore a repeat.
+  The body is built in one function, `buildPayload` in `src/scripts/form.ts`. Any 2xx answer shows
+  `contact.form.sent`; anything else shows `contact.form.failed`. The endpoint has to allow cross-origin JSON
+  posts (CORS) from the site's address. The endpoint takes JSON only, so the form is hidden until its script runs;
+  without JavaScript a visitor sees the contact details.
 - **Privacy page**: a fixed text in English and Hebrew (`src/lib/privacy.ts`) with the business name and
   `contact.email` filled in: what the form collects, why, and who to write to for removal. Only its title comes
   from the content file.

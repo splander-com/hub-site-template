@@ -1,5 +1,7 @@
 ---
-// The contact form. It posts JSON with fetch; the request body is built in src/scripts/form.ts.
+// The contact form. It posts JSON with fetch; the request body is built in src/scripts/form.ts. The endpoint takes
+// JSON only, so there is no plain-form fallback: the form is hidden until its script runs, and without JavaScript a
+// visitor sees the contact details beside it.
 import { site } from '../lib/site';
 import { pageUrl } from '../lib/url';
 import type { Content, Lang } from '../lib/types';
@@ -23,11 +25,9 @@ if (needed.length > 0) {
 
 <form
   class="form"
-  action={site.form!.endpoint}
-  method="post"
+  hidden
   data-contact-form
   data-endpoint={site.form!.endpoint}
-  data-language={lang}
   data-sending={text.sending}
   data-sent={text.sent}
   data-failed={text.failed}

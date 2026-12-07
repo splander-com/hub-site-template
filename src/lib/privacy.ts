@@ -21,7 +21,8 @@ const TEXT: Record<Lang, (facts: Facts) => PrivacyText> = {
         title: 'What we collect',
         body: form
           ? [
-              'The only personal information we receive is what you choose to send us in the form: your name, your email address, your phone number if you add it, and your message.',
+              'The personal information we receive is what you choose to send us in the form: your name, your email address, your phone number if you add it, and your message.',
+              'With the form we also receive the address of the page you sent it from, the page that led you to the site, and the campaign tags of the link you came by, if it had any.',
               'The site does not use cookies, analytics or advertising trackers.',
             ]
           : [
@@ -56,7 +57,8 @@ const TEXT: Record<Lang, (facts: Facts) => PrivacyText> = {
         title: 'איזה מידע נאסף',
         body: form
           ? [
-              'המידע האישי היחיד שמגיע אלינו הוא מה שבחרתם לשלוח בטופס: השם, כתובת האימייל, מספר הטלפון אם הוספתם אותו, וההודעה עצמה.',
+              'המידע האישי שמגיע אלינו הוא מה שבחרתם לשלוח בטופס: השם, כתובת האימייל, מספר הטלפון אם הוספתם אותו, וההודעה עצמה.',
+              'יחד עם הטופס מגיעות אלינו גם כתובת העמוד שממנו נשלח, כתובת העמוד שהוביל אתכם לאתר, ותגיות הקמפיין של הקישור שדרכו הגעתם, אם היו כאלה.',
               'האתר לא משתמש בעוגיות, בכלי מעקב וניתוח או בפרסום ממוקד.',
             ]
           : [
