@@ -63,7 +63,7 @@ A later text change is a small diff in one `src/content/<lang>.json`.
   "logo": "/images/logo.png",           // or null: then the name is shown as text
   "share_image": "/images/hero.jpg",    // or null
   "action": { "kind": "contact", "url": null }, // contact | waitlist | book | open_app
-  "form": { "endpoint": "https://hub.example.com/api/forms/abc123" }, // or null
+  "form": { "endpoint": "https://hub.example.com/api/forms/abc123", "fields": ["name", "email", "message"] }, // or null
   "contact": {                          // every field optional
     "email": "a@b.co",
     "phone": "+972...",
@@ -90,7 +90,7 @@ The file itself is plain JSON: no comments.
 | `logo` | A path under `public/` (`/images/logo.png`) or `null`. |
 | `share_image` | The picture for link previews (Open Graph and Twitter), or `null`. |
 | `action` | The one thing the site asks a visitor to do. `contact` and `waitlist` lead to the site's own contact section or page. `book` and `open_app` need a full `url` and link out to it. |
-| `form` | `{ "endpoint": "https://…" }` or `null`. With `null` no form is rendered, only the contact details. |
+| `form` | `{ "endpoint": "https://…", "fields": [...] }` or `null`. With `null` no form is rendered, only the contact details. `fields` are the ones the form shows, from `name`, `email`, `phone`, `company`, `message`, and must include `email`. They must be exactly the fields of the lead form behind the endpoint: Splander Hub refuses a field its form doesn't have. Left out, they are `name`, `email`, `message`, or `name`, `email` for a waitlist. Name, email and message are required in the form; phone and company are optional. |
 | `contact` | Shown in the contact section and the footer. Only filled-in fields appear. `social[].platform` is shown as the link text with a capital first letter (`instagram` → Instagram). |
 | `privacy` | `true` builds a privacy page and links it in the footer. It must be `true` when `form` is set, and it needs `contact.email`. |
 
@@ -131,8 +131,8 @@ Rules:
   when it is present and has something in it, and skipped when it is not.
 - `nav.language` is the name of the *other* language, as its link reads: `"עברית"` in `en.json`, `"English"` in
   `he.json`.
-- When `form` is set in the config, `contact.form` needs `name`, `email`, `phone`, `message`, `send`, `sending`,
-  `sent` and `failed` (a waitlist needs no `phone` or `message`). `consent` is optional.
+- When `form` is set in the config, `contact.form` needs a label for each of its `fields`, and `send`, `sending`,
+  `sent` and `failed`. `consent` is optional.
 - Images: `src` is a path under `public/` (`/images/…`) or a full `https://` address. `alt` is required and must
   say what the picture shows; the build fails on an empty one. A picture that is named but is not in `public/`
   fails the build too.
@@ -216,12 +216,12 @@ Under a base path `robots.txt` is served at `/<repo>/robots.txt`, where search e
   and a JSON `POST` with `fetch` to `form.endpoint`:
 
   ```json
-  { "name": "…", "email": "…", "phone": "…", "message": "…",
+  { "name": "…", "email": "…", "message": "…",
     "page": "https://example.com/he/", "referrer": "…", "utm_source": "…", "submission_id": "<uuid>" }
   ```
 
   This is the shape Splander Hub's form endpoint accepts, and it refuses a field it doesn't know, so send nothing
-  else. Empty values are left out. `page` is the address of the page the form was sent from, `referrer` and the
+  else: only the config's `fields` are in the form. Empty values are left out. `page` is the address of the page the form was sent from, `referrer` and the
   `utm_*`, `gclid` and `fbclid` values come from the visit, and `submission_id` lets the endpoint ignore a repeat.
   The body is built in one function, `buildPayload` in `src/scripts/form.ts`. Any 2xx answer shows
   `contact.form.sent`; anything else shows `contact.form.failed`. The endpoint has to allow cross-origin JSON

@@ -1,3 +1,6 @@
+/** The fields a form can ask for: the ones Splander Hub's lead forms know. */
+export type FormField = 'name' | 'email' | 'phone' | 'company' | 'message';
+
 export type Lang = 'en' | 'he';
 export type Kind = 'one_pager' | 'landing_page' | 'full_site';
 export type PageId = 'home' | 'products' | 'services' | 'about' | 'contact' | 'privacy';
@@ -20,7 +23,7 @@ export interface SiteConfig {
   logo: string | null;
   share_image: string | null;
   action: { kind: ActionKind; url: string | null };
-  form: { endpoint: string } | null;
+  form: { endpoint: string; fields: FormField[] } | null;
   contact: {
     email?: string;
     phone?: string;
@@ -74,7 +77,7 @@ export interface Content {
     /** The address in this language. Left out: "contact.address" from site.config.json. */
     address?: string;
     form?: Partial<
-      Record<'name' | 'email' | 'phone' | 'message' | 'send' | 'sending' | 'sent' | 'failed' | 'consent', string>
+      Record<'name' | 'email' | 'phone' | 'company' | 'message' | 'send' | 'sending' | 'sent' | 'failed' | 'consent', string>
     >;
   };
   footer?: { rights?: string; privacy?: string };

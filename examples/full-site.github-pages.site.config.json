@@ -33,7 +33,13 @@
     "url": "https://calendar.example.com/maya-yoga"
   },
   "form": {
-    "endpoint": "https://hub.example.com/api/forms/maya-yoga"
+    "endpoint": "https://hub.example.com/api/forms/maya-yoga",
+    "fields": [
+      "name",
+      "email",
+      "phone",
+      "message"
+    ]
   },
   "contact": {
     "email": "maya@mayayoga.example",
