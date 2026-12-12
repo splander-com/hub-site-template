@@ -7,11 +7,13 @@ import { site } from '../lib/site';
 import { pagePath } from '../lib/url';
 import type { Lang, PageId } from '../lib/types';
 import AboutPage from '../views/AboutPage.astro';
+import ComparePage from '../views/ComparePage.astro';
 import ContactPage from '../views/ContactPage.astro';
 import Home from '../views/Home.astro';
 import Landing from '../views/Landing.astro';
 import OffersPage from '../views/OffersPage.astro';
 import OnePager from '../views/OnePager.astro';
+import PricingPage from '../views/PricingPage.astro';
 import PrivacyPage from '../views/PrivacyPage.astro';
 
 export function getStaticPaths() {
@@ -38,6 +40,8 @@ const t = content(lang);
   {page === 'home' && site.kind === 'landing_page' && <Landing lang={lang} t={t} />}
   {page === 'home' && site.kind === 'full_site' && <Home lang={lang} t={t} />}
   {(page === 'products' || page === 'services') && <OffersPage lang={lang} t={t} page={page} />}
+  {page === 'pricing' && <PricingPage lang={lang} t={t} />}
+  {page === 'compare' && <ComparePage lang={lang} t={t} />}
   {page === 'about' && <AboutPage lang={lang} t={t} />}
   {page === 'contact' && <ContactPage lang={lang} t={t} />}
   {page === 'privacy' && <PrivacyPage lang={lang} t={t} />}

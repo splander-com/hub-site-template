@@ -3,7 +3,7 @@ export type FormField = 'name' | 'email' | 'phone' | 'company' | 'message';
 
 export type Lang = 'en' | 'he';
 export type Kind = 'one_pager' | 'landing_page' | 'full_site';
-export type PageId = 'home' | 'products' | 'services' | 'about' | 'contact' | 'privacy';
+export type PageId = 'home' | 'products' | 'services' | 'pricing' | 'compare' | 'about' | 'contact' | 'privacy';
 /** The pages a full site can list in "pages". Privacy is added on its own. */
 export type MenuPage = Exclude<PageId, 'privacy'>;
 export type ActionKind = 'contact' | 'waitlist' | 'book' | 'open_app';
@@ -57,7 +57,7 @@ export interface Content {
   };
   nav: Partial<
     Record<
-      | 'home' | 'products' | 'services' | 'about' | 'contact' | 'menu' | 'skip' | 'language'
+      | 'home' | 'products' | 'services' | 'pricing' | 'compare' | 'about' | 'contact' | 'menu' | 'skip' | 'language'
       | 'what' | 'who' | 'offer' | 'proof' | 'questions',
       string
     >
@@ -68,6 +68,25 @@ export interface Content {
   reasons?: { title: string; items: { title: string; body: string }[] };
   offers?: { title: string; products_title?: string; services_title?: string; items: Offer[] };
   proof?: { title: string; items: { quote: string; by: string }[] };
+  /** The pricing page: each plan as the owner priced it, and when the prices were last checked. */
+  pricing?: {
+    title: string;
+    body?: string;
+    plans: { name: string; price: string; description?: string; features?: string[]; highlight?: boolean }[];
+    /** Such as "Prices checked on 12 December 2026", or what the prices include. */
+    note?: string;
+  };
+  /** The comparison page: this product against one other, row by row, with the date and the sources of the facts. */
+  compare?: {
+    title: string;
+    body?: string;
+    /** The column names: this product's, and the other one's. */
+    ours: string;
+    theirs: string;
+    rows: { label: string; ours: string; theirs: string }[];
+    checked?: string;
+    sources?: { label: string; url: string }[];
+  };
   questions?: { title: string; items: { q: string; a: string }[] };
   about?: { title: string; body: string[]; images?: Image[] };
   gallery?: Image[];

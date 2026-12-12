@@ -1,0 +1,56 @@
+---
+// full_site: the comparison page. This product against one other, row by row, with the date the facts were checked
+// and where each comes from: a comparison without them reads as a claim.
+import CallToAction from '../components/CallToAction.astro';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+const compare = t.compare!;
+---
+
+<section class="section section--first">
+  <div class="wrap">
+    <h1 class="section__title">{compare.title}</h1>
+    {compare.body && <p class="section__intro">{compare.body}</p>}
+    <div class="compare" role="region" aria-label={compare.title} tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">{compare.ours}</th>
+            <th scope="col">{compare.theirs}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            compare.rows.map((row) => (
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td>{row.ours}</td>
+                <td>{row.theirs}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    {compare.checked && <p class="section__note">{compare.checked}</p>}
+    {
+      compare.sources && compare.sources.length > 0 && (
+        <ul class="sources">
+          {compare.sources.map((source) => (
+            <li>
+              <a href={source.url} rel="noopener" target="_blank">{source.label}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+<CallToAction lang={lang} t={t} />

@@ -51,7 +51,7 @@ A later text change is a small diff in one `src/content/<lang>.json`.
   "site": "https://example.vercel.app", // the origin, no trailing slash
   "base": "/",                          // "/" on Vercel; "/<repo>" on GitHub Pages
   "noindex": true,                      // true until the owner presses Go live
-  "pages": ["home", "products", "services", "about", "contact"], // full_site only; home always; others optional
+  "pages": ["home", "products", "services", "pricing", "compare", "about", "contact"], // full_site only; home always; others optional, menu order fixed
   "palette": {
     "primary": "#1d4ed8",
     "accent": "#f59e0b",
@@ -113,6 +113,8 @@ The build stops with a list of what is wrong when the file breaks one of these r
               "items": [{ "id": "x", "kind": "product", "name": "…", "description": "…", "price": "…",
                           "image": { "src": "…", "alt": "…" } }] },          // price, image optional; kind: product | service
   "proof": { "title": "…", "items": [{ "quote": "…", "by": "…" }] },         // optional: omit the key or leave items empty
+  "pricing": { "title": "…", "body": "…", "plans": [{ "name": "…", "price": "…", "description": "…", "features": ["…"], "highlight": true }], "note": "Prices checked on …" }, // needed when "pages" lists pricing
+  "compare": { "title": "…", "body": "…", "ours": "…", "theirs": "…", "rows": [{ "label": "…", "ours": "…", "theirs": "…" }], "checked": "Last checked on …", "sources": [{ "label": "…", "url": "https://…" }] }, // needed when "pages" lists compare
   "questions": { "title": "…", "items": [{ "q": "…", "a": "…" }] },          // optional, same rule
   "about": { "title": "…", "body": ["…"], "images": [{ "src": "…", "alt": "…" }] }, // images optional (team)
   "gallery": [{ "src": "…", "alt": "…" }],                                   // optional
@@ -162,15 +164,19 @@ None of these is needed. They exist because the contract above left a gap.
 | gallery | after the offers | no | About |
 | proof | yes, `#proof` | yes | Home |
 | questions | yes, `#questions` | no | Contact |
+| pricing (plans and a note) | no | no | Pricing |
+| compare (a table: this product against one other, with the date and the sources) | no | no | Compare |
 | about | no | no | About |
 | contact (details + form) | yes, `#contact` | at the end, `#contact`, when the action is `contact` or `waitlist` | Contact |
-| closing band with the button | no | at the end, when the action is `book` or `open_app` | at the end of Home, Products, Services and About |
+| closing band with the button | no | at the end, when the action is `book` or `open_app` | at the end of Home, Products, Services, Pricing, Compare and About |
 
 - **one_pager**: one scrolling page. A sticky menu jumps between the sections that are really there.
 - **landing_page**: one page, one goal. No menu. The logo is not a link. The footer has only the rights line and
   the privacy link; social links are left out. The button appears in the hero, and the page ends with the form
   (action `contact` or `waitlist`) or with the same button again (action `book` or `open_app`).
-- **full_site**: the pages listed in `pages`, at `/`, `/products/`, `/services/`, `/about/`, `/contact/`. When
+- **full_site**: the pages listed in `pages`, at `/`, `/products/`, `/services/`, `/pricing/`, `/compare/`, `/about/`,
+  `/contact/`. Prices are only the ones the owner gave, with the date they were checked in `pricing.note`. A comparison
+  names its date in `compare.checked` and the page each fact comes from in `compare.sources`. When
   `contact` is not listed and the action is `contact` or `waitlist`, the contact section sits at the end of Home
   instead of the closing band.
 

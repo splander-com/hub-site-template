@@ -13,6 +13,9 @@ export function content(lang: Lang): Content {
     !found.meta?.description && 'meta.description',
     !found.hero?.promise && 'hero.promise',
     !found.hero?.button && 'hero.button',
+    // A listed pricing or comparison page needs what it shows.
+    site.kind === 'full_site' && site.pages.includes('pricing') && !found.pricing?.plans?.length && 'pricing.plans',
+    site.kind === 'full_site' && site.pages.includes('compare') && !found.compare?.rows?.length && 'compare.rows',
   ].filter(Boolean);
   if (missing.length > 0) throw new Error(`src/content/${lang}.json needs: ${missing.join(', ')}.`);
   return found;
@@ -85,6 +88,8 @@ export function pageDescription(t: Content, page: PageId): string {
   const derived: Partial<Record<PageId, string | undefined>> = {
     products: names('product') && `${t.offers?.products_title ?? t.nav.products ?? ''}: ${names('product')}`,
     services: names('service') && `${t.offers?.services_title ?? t.nav.services ?? ''}: ${names('service')}`,
+    pricing: t.pricing?.body,
+    compare: t.compare?.body,
     about: t.about?.body?.[0],
     contact: t.contact?.body,
   };

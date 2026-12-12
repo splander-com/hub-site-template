@@ -7,7 +7,7 @@ const KINDS: Kind[] = ['one_pager', 'landing_page', 'full_site'];
 const LANGS: Lang[] = ['en', 'he'];
 const ACTIONS: ActionKind[] = ['contact', 'waitlist', 'book', 'open_app'];
 /** The pages a full site can have, in menu order. */
-export const FULL_SITE_PAGES: MenuPage[] = ['home', 'products', 'services', 'about', 'contact'];
+export const FULL_SITE_PAGES: MenuPage[] = ['home', 'products', 'services', 'pricing', 'compare', 'about', 'contact'];
 /** The fields a form can ask for, in the order the form shows them. */
 export const FORM_FIELDS: FormField[] = ['name', 'email', 'phone', 'company', 'message'];
 
