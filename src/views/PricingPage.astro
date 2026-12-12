@@ -1,0 +1,38 @@
+---
+// full_site: the Pricing page. Each plan as the owner priced it; the note says when the prices were last checked.
+import CallToAction from '../components/CallToAction.astro';
+import type { Content, Lang } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+}
+
+const { lang, t } = Astro.props;
+const pricing = t.pricing!;
+---
+
+<section class="section section--first">
+  <div class="wrap">
+    <h1 class="section__title">{pricing.title}</h1>
+    {pricing.body && <p class="section__intro">{pricing.body}</p>}
+    <ul class="plans">
+      {
+        pricing.plans.map((plan) => (
+          <li class:list={['plan', { 'plan--highlight': plan.highlight }]}>
+            <h2 class="plan__name">{plan.name}</h2>
+            <p class="plan__price">{plan.price}</p>
+            {plan.description && <p class="plan__description">{plan.description}</p>}
+            {plan.features && plan.features.length > 0 && (
+              <ul class="checklist">
+                {plan.features.map((feature) => <li>{feature}</li>)}
+              </ul>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    {pricing.note && <p class="section__note">{pricing.note}</p>}
+  </div>
+</section>
+<CallToAction lang={lang} t={t} />

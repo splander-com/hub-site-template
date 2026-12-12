@@ -565,3 +565,85 @@ h1.section__title {
 .band :focus-visible {
   outline-color: var(--color-on-primary);
 }
+
+/* Pricing: one card per plan; the highlighted plan carries the primary colour. */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.6rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-background);
+}
+
+.plan--highlight {
+  border: 2px solid var(--color-primary);
+}
+
+.plan__name {
+  font-size: 1.25rem;
+}
+
+.plan__price {
+  font-size: 1.6rem;
+  font-weight: var(--weight-bold);
+}
+
+.section__note {
+  margin-block-start: 1.5rem;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+/* Comparison: a plain table that scrolls sideways on a narrow screen. */
+.compare {
+  overflow-x: auto;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-small);
+}
+
+.compare table {
+  inline-size: 100%;
+  min-inline-size: 32rem;
+  border-collapse: collapse;
+}
+
+.compare th,
+.compare td {
+  padding: 0.85rem 1rem;
+  border-block-end: 1px solid var(--color-line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.compare tbody tr:last-child > * {
+  border-block-end: 0;
+}
+
+.compare thead th {
+  font-weight: var(--weight-bold);
+}
+
+.compare tbody th {
+  font-weight: var(--weight-bold);
+  inline-size: 30%;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-block-start: 0.75rem;
+  padding: 0;
+  font-size: 0.9rem;
+  list-style: none;
+}

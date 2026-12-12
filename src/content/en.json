@@ -7,6 +7,8 @@
     "home": "Home",
     "products": "Cards and recordings",
     "services": "Classes",
+    "pricing": "Prices",
+    "compare": "Studio or videos",
     "about": "About",
     "contact": "Contact",
     "menu": "Menu",
@@ -90,6 +92,28 @@
         "price": "₪180"
       }
     ]
+  },
+  "pricing": {
+    "title": "Prices",
+    "body": "Pay per class or take a card. Every price includes the mat and the props.",
+    "plans": [
+      {"name": "One class", "price": "70 ILS", "description": "Any group class, any time."},
+      {"name": "Ten classes", "price": "600 ILS", "description": "Valid for four months.", "features": ["Any group class", "Shared with one friend"], "highlight": true},
+      {"name": "Private class", "price": "250 ILS", "description": "An hour with Maya, at the studio or at home."}
+    ],
+    "note": "Prices checked on 1 December 2026."
+  },
+  "compare": {
+    "title": "A class at the studio, or a video at home?",
+    "body": "Both help. This is what each gives you.",
+    "ours": "Class at the studio",
+    "theirs": "Video at home",
+    "rows": [
+      {"label": "Someone who sees you", "ours": "Maya corrects your posture", "theirs": "No one"},
+      {"label": "When", "ours": "Seven fixed times a week", "theirs": "Whenever you like"},
+      {"label": "Props", "ours": "Mats, blocks and straps at the studio", "theirs": "Your own"}
+    ],
+    "checked": "Last checked on 1 December 2026."
   },
   "proof": {
     "title": "What students say",
