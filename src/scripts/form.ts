@@ -3,7 +3,7 @@
 
 /** What Splander Hub's form endpoint accepts. A field it doesn't know is refused, so nothing else may be sent. */
 export type FormPayload = Partial<Record<
-  | 'name' | 'email' | 'phone' | 'message'
+  | 'name' | 'email' | 'phone' | 'company' | 'message'
   | 'utm_source' | 'utm_medium' | 'utm_campaign' | 'utm_term' | 'utm_content' | 'gclid' | 'fbclid'
   | 'page' | 'referrer' | 'submission_id',
   string
@@ -24,7 +24,7 @@ export function buildPayload(form: HTMLFormElement, submissionId: string): FormP
     const text = (value ?? '').trim().slice(0, max);
     if (text) payload[key] = text;
   };
-  for (const name of ['name', 'email', 'phone', 'message'] as const) put(name, String(data.get(name) ?? ''), 5000);
+  for (const name of ['name', 'email', 'phone', 'company', 'message'] as const) put(name, String(data.get(name) ?? ''), 5000);
   for (const key of TRACKING) put(key, query.get(key), key === 'gclid' || key === 'fbclid' ? 500 : 200);
   put('page', window.location.origin + window.location.pathname);
   put('referrer', document.referrer);

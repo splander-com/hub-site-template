@@ -1,13 +1,15 @@
 // Reads and checks site.config.json once. Every other file takes the config from here.
 import raw from '../../site.config.json';
 import fonts from './fonts.json';
-import type { ActionKind, Kind, Lang, MenuPage, SiteConfig } from './types';
+import type { ActionKind, FormField, Kind, Lang, MenuPage, SiteConfig } from './types';
 
 const KINDS: Kind[] = ['one_pager', 'landing_page', 'full_site'];
 const LANGS: Lang[] = ['en', 'he'];
 const ACTIONS: ActionKind[] = ['contact', 'waitlist', 'book', 'open_app'];
 /** The pages a full site can have, in menu order. */
 export const FULL_SITE_PAGES: MenuPage[] = ['home', 'products', 'services', 'about', 'contact'];
+/** The fields a form can ask for, in the order the form shows them. */
+export const FORM_FIELDS: FormField[] = ['name', 'email', 'phone', 'company', 'message'];
 
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 const isHttp = (value: unknown): value is string => typeof value === 'string' && /^https?:\/\/[^\s]+$/i.test(value);
@@ -64,6 +66,19 @@ function load(input: any): SiteConfig {
   }
 
   if (input.form != null && !isHttp(input.form.endpoint)) fail('"form" must be null or { "endpoint": "https://…" }.');
+  // The fields the form shows. The endpoint refuses a field it doesn't know, so they are exactly the lead form's.
+  // Left out: name and email for a waitlist, name, email and message otherwise.
+  const askedFields: unknown = input.form?.fields;
+  if (askedFields != null) {
+    if (!Array.isArray(askedFields) || askedFields.some((f) => !FORM_FIELDS.includes(f as FormField)) || new Set(askedFields).size !== askedFields.length) {
+      fail(`"form.fields" must list fields from: ${FORM_FIELDS.join(', ')}, each once.`);
+    } else if (!askedFields.includes('email')) {
+      fail('"form.fields" must include "email".');
+    }
+  }
+  const formFields: FormField[] = Array.isArray(askedFields)
+    ? FORM_FIELDS.filter((f) => askedFields.includes(f))
+    : action.kind === 'waitlist' ? ['name', 'email'] : ['name', 'email', 'message'];
 
   const contact = input.contact ?? {};
   const social = Array.isArray(contact.social) ? contact.social : [];
@@ -98,7 +113,7 @@ function load(input: any): SiteConfig {
     logo: input.logo ?? null,
     share_image: input.share_image ?? null,
     action: { kind: action.kind, url: action.url ?? null },
-    form: input.form ? { endpoint: input.form.endpoint } : null,
+    form: input.form ? { endpoint: input.form.endpoint, fields: formFields } : null,
     contact: {
       email: isText(contact.email) ? contact.email.trim() : undefined,
       phone: isText(contact.phone) ? contact.phone.trim() : undefined,
