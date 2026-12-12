@@ -217,12 +217,16 @@ Under a base path `robots.txt` is served at `/<repo>/robots.txt`, where search e
 
   ```json
   { "name": "…", "email": "…", "message": "…",
-    "page": "https://example.com/he/", "referrer": "…", "utm_source": "…", "submission_id": "<uuid>" }
+    "page": "https://example.com/he/pricing/", "referrer": "…", "utm_source": "…", "submission_id": "<uuid>" }
   ```
 
   This is the shape Splander Hub's form endpoint accepts, and it refuses a field it doesn't know, so send nothing
-  else: only the config's `fields` are in the form. Empty values are left out. `page` is the address of the page the form was sent from, `referrer` and the
-  `utm_*`, `gclid` and `fbclid` values come from the visit, and `submission_id` lets the endpoint ignore a repeat.
+  else: only the config's `fields` are in the form. Empty values are left out. `page`, `referrer` and the `utm_*`,
+  `gclid` and `fbclid` values describe the visit, not the page the form is on: `page` is the page the visitor
+  landed on, `referrer` the site that sent them there, and the tags those of the link they came by. Each page of a
+  site with a form remembers them for the browser tab (`src/scripts/visit.ts`, in `sessionStorage`: no cookie, gone
+  when the tab closes); a page opened from a new tagged link starts a new visit. Splander Hub keeps `page` as the
+  lead's landing page. `submission_id` lets the endpoint ignore a repeat.
   The body is built in one function, `buildPayload` in `src/scripts/form.ts`. Any 2xx answer shows
   `contact.form.sent`; anything else shows `contact.form.failed`. The endpoint has to allow cross-origin JSON
   posts (CORS) from the site's address. The endpoint takes JSON only, so the form is hidden until its script runs;

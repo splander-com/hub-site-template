@@ -71,5 +71,7 @@ const locale = { en: 'en_US', he: 'he_IL' }[lang];
       <slot />
     </main>
     <Footer lang={lang} page={page} t={t} />
+    {/* A site with a form remembers the visit on every page, so the form knows where the visitor landed. */}
+    {site.form && <script src="../scripts/remember-visit.ts" />}
   </body>
 </html>

@@ -9,25 +9,27 @@ export type FormPayload = Partial<Record<
   string
 >>;
 
-const TRACKING = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'] as const;
+import { nextVisit, readVisit, TRACKING } from './visit';
 
 /**
  * THE REQUEST BODY IS BUILT HERE, AND ONLY HERE.
- * It carries the form's filled fields, the page's address, the referrer, the campaign tags of the link the visitor
- * came by, and an id that lets the endpoint ignore a repeat of the same submission. Empty values are left out.
+ * It carries the form's filled fields, the visit (src/scripts/visit.ts): the page the visitor landed on as `page`,
+ * the site that sent them as `referrer` and the campaign tags of the link they came by, and an id that lets the
+ * endpoint ignore a repeat of the same submission. Empty values are left out.
  */
 export function buildPayload(form: HTMLFormElement, submissionId: string): FormPayload {
   const data = new FormData(form);
-  const query = new URLSearchParams(window.location.search);
+  // The remembered visit, or, when storage is off, the one this page alone would start.
+  const visit = nextVisit(readVisit(), window.location, document.referrer);
   const payload: FormPayload = {};
   const put = (key: keyof FormPayload, value: string | null | undefined, max = 2000) => {
     const text = (value ?? '').trim().slice(0, max);
     if (text) payload[key] = text;
   };
   for (const name of ['name', 'email', 'phone', 'company', 'message'] as const) put(name, String(data.get(name) ?? ''), 5000);
-  for (const key of TRACKING) put(key, query.get(key), key === 'gclid' || key === 'fbclid' ? 500 : 200);
-  put('page', window.location.origin + window.location.pathname);
-  put('referrer', document.referrer);
+  for (const key of TRACKING) put(key, visit[key], key === 'gclid' || key === 'fbclid' ? 500 : 200);
+  put('page', visit.page);
+  put('referrer', visit.referrer);
   payload.submission_id = submissionId;
   return payload;
 }

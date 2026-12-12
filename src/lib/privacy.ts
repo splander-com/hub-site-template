@@ -22,7 +22,7 @@ const TEXT: Record<Lang, (facts: Facts) => PrivacyText> = {
         body: form
           ? [
               'The personal information we receive is what you choose to send us in the form: your name, your email address, your phone number if you add it, and your message.',
-              'With the form we also receive the address of the page you sent it from, the page that led you to the site, and the campaign tags of the link you came by, if it had any.',
+              'With the form we also receive the address of the first page you opened on the site, the page that led you to the site, and the campaign tags of the link you came by, if it had any. Your browser keeps these only while this tab is open, so the form can send them.',
               'The site does not use cookies, analytics or advertising trackers.',
             ]
           : [
@@ -58,7 +58,7 @@ const TEXT: Record<Lang, (facts: Facts) => PrivacyText> = {
         body: form
           ? [
               'המידע האישי שמגיע אלינו הוא מה שבחרתם לשלוח בטופס: השם, כתובת האימייל, מספר הטלפון אם הוספתם אותו, וההודעה עצמה.',
-              'יחד עם הטופס מגיעות אלינו גם כתובת העמוד שממנו נשלח, כתובת העמוד שהוביל אתכם לאתר, ותגיות הקמפיין של הקישור שדרכו הגעתם, אם היו כאלה.',
+              'יחד עם הטופס מגיעות אלינו גם כתובת העמוד הראשון שפתחתם באתר, כתובת העמוד שהוביל אתכם לאתר, ותגיות הקמפיין של הקישור שדרכו הגעתם, אם היו כאלה. הדפדפן שומר אותן רק כל עוד הלשונית הזו פתוחה, כדי שהטופס יוכל לשלוח אותן.',
               'האתר לא משתמש בעוגיות, בכלי מעקב וניתוח או בפרסום ממוקד.',
             ]
           : [
