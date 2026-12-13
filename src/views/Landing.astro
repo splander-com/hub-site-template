@@ -1,28 +1,32 @@
 ---
-// landing_page: one page, one goal, one button (in the hero and at the end). No menu.
+// landing_page, and each campaign landing page: one page, one goal, one button (in the hero and at the end). No menu.
 import CallToAction from '../components/CallToAction.astro';
 import Contact from '../components/Contact.astro';
 import Hero from '../components/Hero.astro';
 import Offers from '../components/Offers.astro';
 import Proof from '../components/Proof.astro';
+import Questions from '../components/Questions.astro';
 import Reasons from '../components/Reasons.astro';
 import What from '../components/What.astro';
 import { action } from '../lib/content';
-import type { Content, Lang } from '../lib/types';
+import type { Content, Lang, PageId } from '../lib/types';
 
 interface Props {
   lang: Lang;
   t: Content;
+  page?: PageId;
 }
 
-const { lang, t } = Astro.props;
-// contact / waitlist end with the form (or the contact details); book / open_app end with the button.
-const endsWithContact = !action(lang).external && t.contact;
+const { lang, t, page } = Astro.props;
+// contact / waitlist end with the form (or the contact details); book / open_app end with the button. With a second
+// button that leads to the contact section, the page ends with that section too.
+const endsWithContact = (!action(lang, 'main', page).external || !action(lang, 'second', page).external) && t.contact;
 ---
 
-<Hero lang={lang} t={t} />
+<Hero lang={lang} t={t} page={page} />
 <What t={t} />
 <Reasons t={t} tint />
 <Offers lang={lang} t={t} mode="compact" />
 <Proof t={t} tint />
-{endsWithContact ? <Contact lang={lang} t={t} id="contact" /> : <CallToAction lang={lang} t={t} />}
+<Questions t={t} />
+{endsWithContact ? <Contact lang={lang} t={t} id="contact" page={page} /> : <CallToAction lang={lang} t={t} page={page} />}

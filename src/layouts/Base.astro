@@ -43,7 +43,13 @@ const locale = { en: 'en_US', he: 'he_IL' }[lang];
         </>
       )
     }
-    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    {
+      site.favicon ? (
+        <link rel="icon" href={url(site.favicon)} />
+      ) : (
+        <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+      )
+    }
     <meta name="theme-color" content={site.palette.background} />
 
     <meta property="og:type" content="website" />

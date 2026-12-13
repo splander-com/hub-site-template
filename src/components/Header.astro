@@ -1,5 +1,5 @@
 ---
-import { displayName, hasItems } from '../lib/content';
+import { displayName, hasItems, isLanding } from '../lib/content';
 import { resolveImage } from '../lib/images';
 import { otherLanguage, site } from '../lib/site';
 import { pageUrl } from '../lib/url';
@@ -13,10 +13,11 @@ interface Props {
 
 const { lang, page, t } = Astro.props;
 const other = otherLanguage(lang);
-const landing = site.kind === 'landing_page';
+// A landing page, or a campaign's landing page: no menu.
+const landing = site.kind === 'landing_page' || isLanding(page);
 
 let items: { href: string; label: string; current?: boolean }[] = [];
-if (site.kind === 'one_pager') {
+if (site.kind === 'one_pager' && !landing) {
   // The menu jumps between the sections that are really on the page.
   const sections: [string, string | false | undefined][] = [
     ['what', t.what && (t.nav.what ?? t.what.title)],
@@ -27,13 +28,13 @@ if (site.kind === 'one_pager') {
     ['contact', t.contact && (t.nav.contact ?? t.contact.title)],
   ];
   items = sections.flatMap(([id, label]) => (label ? [{ href: pageUrl(lang, 'home', id), label }] : []));
-} else if (site.kind === 'full_site') {
+} else if (site.kind === 'full_site' && !landing) {
   items = site.pages.map((p) => ({ href: pageUrl(lang, p), label: t.nav[p] ?? p, current: p === page }));
 }
 
 const logo = site.logo ? await resolveImage({ src: site.logo, alt: displayName(t) }, 'site.config.json "logo"') : null;
 // A landing page has one goal: its logo is not a link. On its privacy page the logo leads back.
-const brandIsLink = !(landing && page === 'home');
+const brandIsLink = !(landing && page !== 'privacy');
 const Brand = brandIsLink ? 'a' : 'span';
 ---
 

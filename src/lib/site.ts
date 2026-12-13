@@ -8,6 +8,10 @@ const LANGS: Lang[] = ['en', 'he'];
 const ACTIONS: ActionKind[] = ['contact', 'waitlist', 'book', 'open_app'];
 /** The pages a full site can have, in menu order. */
 export const FULL_SITE_PAGES: MenuPage[] = ['home', 'products', 'services', 'pricing', 'compare', 'about', 'contact'];
+/** Addresses a landing page can't take: the fixed pages, the languages and the build's own folders. */
+const RESERVED_SLUGS = ['home', 'products', 'services', 'pricing', 'compare', 'about', 'contact', 'privacy', 'en', 'he', 'images', 'fonts', '_astro'];
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const MAX_LANDINGS = 10;
 /** The fields a form can ask for, in the order the form shows them. */
 export const FORM_FIELDS: FormField[] = ['name', 'email', 'phone', 'company', 'message'];
 
@@ -55,7 +59,7 @@ function load(input: any): SiteConfig {
     if (!families.includes(input.fonts?.[key])) fail(`"fonts.${key}" must be one of: ${families.join(', ')}.`);
   }
 
-  for (const key of ['logo', 'share_image']) {
+  for (const key of ['logo', 'share_image', 'favicon']) {
     if (input[key] != null && !isImagePath(input[key])) fail(`"${key}" must be null or a path such as "/images/${key}.png".`);
   }
 
@@ -63,6 +67,32 @@ function load(input: any): SiteConfig {
   if (!ACTIONS.includes(action.kind)) fail(`"action.kind" must be one of: ${ACTIONS.join(', ')}.`);
   if ((action.kind === 'book' || action.kind === 'open_app') && !isHttp(action.url)) {
     fail(`"action.url" must be a full link when "action.kind" is "${action.kind}".`);
+  }
+
+  // A second button, quieter than the first. It must lead somewhere else: at most one of the two is the site's own
+  // contact section (contact or waitlist).
+  const second = input.second_action ?? null;
+  if (second !== null) {
+    const internal = (kind: unknown) => kind === 'contact' || kind === 'waitlist';
+    if (!ACTIONS.includes(second.kind)) fail(`"second_action.kind" must be one of: ${ACTIONS.join(', ')}.`);
+    else if (internal(second.kind) && internal(action.kind)) fail('"second_action" must lead somewhere other than "action": only one of them can be contact or waitlist.');
+    else if (!internal(second.kind) && !isHttp(second.url)) fail(`"second_action.url" must be a full link when "second_action.kind" is "${second.kind}".`);
+    else if (!internal(second.kind) && second.url === action.url) fail('"second_action.url" must differ from "action.url".');
+  }
+
+  const landingsIn: any[] = input.landings == null ? [] : Array.isArray(input.landings) ? input.landings : [null];
+  if (landingsIn.length > MAX_LANDINGS) fail(`"landings" can list at most ${MAX_LANDINGS} pages.`);
+  const slugs = new Set<string>();
+  for (const entry of landingsIn) {
+    const slug = entry?.slug;
+    if (typeof slug !== 'string' || !SLUG.test(slug) || slug.length > 60) {
+      fail(`Each "landings" entry needs a "slug" of lowercase letters, digits and hyphens: ${JSON.stringify(slug)}.`);
+    } else if (RESERVED_SLUGS.includes(slug)) {
+      fail(`"landings" slug "${slug}" is taken by a page or folder of the site.`);
+    } else if (slugs.has(slug)) {
+      fail(`"landings" lists "${slug}" twice.`);
+    } else slugs.add(slug);
+    if (entry?.campaign != null && !isText(entry.campaign)) fail(`"landings" "${slug}": "campaign" must be text or null.`);
   }
 
   if (input.form != null && !isHttp(input.form.endpoint)) fail('"form" must be null or { "endpoint": "https://…" }.');
@@ -113,6 +143,9 @@ function load(input: any): SiteConfig {
     logo: input.logo ?? null,
     share_image: input.share_image ?? null,
     action: { kind: action.kind, url: action.url ?? null },
+    second_action: second ? { kind: second.kind, url: second.url ?? null } : null,
+    favicon: input.favicon ?? null,
+    landings: landingsIn.map((entry) => ({ slug: entry.slug, campaign: isText(entry.campaign) ? entry.campaign.trim() : null })),
     form: input.form ? { endpoint: input.form.endpoint, fields: formFields } : null,
     contact: {
       email: isText(contact.email) ? contact.email.trim() : undefined,

@@ -1,8 +1,8 @@
 ---
 import ContactDetails from './ContactDetails.astro';
-import { displayName } from '../lib/content';
+import { displayName, isLanding } from '../lib/content';
 import { site } from '../lib/site';
-import { pageUrl } from '../lib/url';
+import { pageUrl, url } from '../lib/url';
 import type { Content, Lang, PageId } from '../lib/types';
 
 interface Props {
@@ -11,8 +11,10 @@ interface Props {
   t: Content;
 }
 
-const { lang, t } = Astro.props;
-const landing = site.kind === 'landing_page';
+const { lang, page, t } = Astro.props;
+const landing = site.kind === 'landing_page' || isLanding(page);
+// Links the owner added (terms, a status page, careers…); "/…" paths get the base like every other link.
+const links = (t.footer?.links ?? []).map((link) => ({ label: link.label, href: link.url.startsWith('/') ? url(link.url) : link.url }));
 const rights = (t.footer?.rights ?? `© {year} ${displayName(t)}`).replace('{year}', String(new Date().getFullYear()));
 const hasDetails = Boolean(site.contact.email || site.contact.phone || site.contact.address || site.contact.social.length);
 ---
@@ -30,7 +32,12 @@ const hasDetails = Boolean(site.contact.email || site.contact.phone || site.cont
     }
     <div class="site-footer__bottom">
       <p>{rights}</p>
-      {site.privacy && <a href={pageUrl(lang, 'privacy')}>{t.footer?.privacy ?? t.privacy?.title ?? 'Privacy'}</a>}
+      {(site.privacy || links.length > 0) && (
+        <ul class="site-footer__links">
+          {site.privacy && <li><a href={pageUrl(lang, 'privacy')}>{t.footer?.privacy ?? t.privacy?.title ?? 'Privacy'}</a></li>}
+          {links.map((link) => <li><a href={link.href} rel={/^https?:/i.test(link.href) ? 'noopener' : undefined}>{link.label}</a></li>)}
+        </ul>
+      )}
     </div>
   </div>
 </footer>

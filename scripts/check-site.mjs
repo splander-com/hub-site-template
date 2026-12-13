@@ -146,6 +146,21 @@ for (const file of walk(dist).filter((f) => f.endsWith('.html'))) {
 
 if (pages.size === 0) problem('dist/', 'no HTML pages were built.');
 
+// The campaign landing pages, in every language, and the links away a landing page may have.
+const landingSlugs = (config.landings ?? []).map((l) => l.slug);
+const landingPaths = new Set(
+  languages.flatMap((lang) => landingSlugs.map((slug) => (lang === mainLanguage ? '' : '/' + lang) + `/${slug}/`)),
+);
+const allowedAway = new Set([config.action?.url, config.second_action?.url].filter(Boolean));
+for (const lang of languages) {
+  const file = join(root, 'src/content', `${lang}.json`);
+  if (!existsSync(file)) continue;
+  for (const link of JSON.parse(readFileSync(file, 'utf8')).footer?.links ?? []) allowedAway.add(link.url);
+}
+for (const path of landingPaths) {
+  if (![...pages.values()].some((p) => p.path === path)) problem('dist/', `the landing page ${path} listed in "landings" was not built.`);
+}
+
 /**
  * Where a link points inside dist/, respecting the base path.
  * Returns { external: true } for other sites, or { file, hash, problem }.
@@ -267,12 +282,13 @@ for (const page of pages.values()) {
   if (config.noindex && !robots.includes('noindex')) problem(label, '"noindex" is true in site.config.json but the page has no <meta name="robots" content="noindex">.');
   if (!config.noindex && robots.includes('noindex')) problem(label, '"noindex" is false in site.config.json but the page says noindex.');
 
-  // A landing page has no menu and no links to other sites, except its one action.
-  if (config.kind === 'landing_page') {
+  // A landing page (the kind, or a campaign's) has no menu and no links to other sites, except its buttons and the
+  // footer links the owner added.
+  if (config.kind === 'landing_page' || landingPaths.has(page.path)) {
     if (find('nav').length > 0) problem(label, 'a landing page must not have a menu (<nav>).');
     for (const link of find('a')) {
       const href = link.attrs.href ?? '';
-      if (resolveLink(href, page).external && /^https?:|^\/\//i.test(href) && href !== config.action?.url) {
+      if (resolveLink(href, page).external && /^https?:|^\/\//i.test(href) && !allowedAway.has(href)) {
         problem(label, `a landing page must not link away: <a href="${href}">.`);
       }
     }

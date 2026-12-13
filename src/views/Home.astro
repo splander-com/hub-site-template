@@ -18,7 +18,7 @@ interface Props {
 
 const { lang, t } = Astro.props;
 // Without a Contact page, the contact section (and the form) sits at the end of the home page.
-const contactHere = !site.pages.includes('contact') && !action(lang).external && t.contact;
+const contactHere = !site.pages.includes('contact') && (!action(lang).external || !action(lang, 'second').external) && t.contact;
 ---
 
 <Hero lang={lang} t={t} />

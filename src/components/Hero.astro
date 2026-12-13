@@ -1,14 +1,15 @@
 ---
-import ActionButton from './ActionButton.astro';
+import Buttons from './Buttons.astro';
 import Picture from './Picture.astro';
-import type { Content, Lang } from '../lib/types';
+import type { Content, Lang, PageId } from '../lib/types';
 
 interface Props {
   lang: Lang;
   t: Content;
+  page?: PageId;
 }
 
-const { lang, t } = Astro.props;
+const { lang, t, page } = Astro.props;
 const { hero } = t;
 ---
 
@@ -17,7 +18,7 @@ const { hero } = t;
     <div class="hero__text">
       <h1 class="hero__promise">{hero.promise}</h1>
       {hero.sub && <p class="hero__sub">{hero.sub}</p>}
-      <ActionButton lang={lang} label={hero.button} />
+      <Buttons lang={lang} t={t} page={page} />
     </div>
     {
       hero.image && (

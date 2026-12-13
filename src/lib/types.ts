@@ -3,9 +3,11 @@ export type FormField = 'name' | 'email' | 'phone' | 'company' | 'message';
 
 export type Lang = 'en' | 'he';
 export type Kind = 'one_pager' | 'landing_page' | 'full_site';
-export type PageId = 'home' | 'products' | 'services' | 'pricing' | 'compare' | 'about' | 'contact' | 'privacy';
+export type FixedPage = 'home' | 'products' | 'services' | 'pricing' | 'compare' | 'about' | 'contact' | 'privacy';
+/** A page of the site: a fixed one, or a campaign landing page by its slug ("landings" in site.config.json). */
+export type PageId = FixedPage | (string & {});
 /** The pages a full site can list in "pages". Privacy is added on its own. */
-export type MenuPage = Exclude<PageId, 'privacy'>;
+export type MenuPage = Exclude<FixedPage, 'privacy'>;
 export type ActionKind = 'contact' | 'waitlist' | 'book' | 'open_app';
 
 export interface SiteConfig {
@@ -23,6 +25,12 @@ export interface SiteConfig {
   logo: string | null;
   share_image: string | null;
   action: { kind: ActionKind; url: string | null };
+  /** A second, quieter button next to the first, such as "Talk to sales" beside "Start free". */
+  second_action: { kind: ActionKind; url: string | null } | null;
+  /** The browser-tab icon: a picture under public/, or null for the first letter of the name. */
+  favicon: string | null;
+  /** Campaign landing pages: one page each at "/<slug>/", outside the menu, its text in "landings.<slug>". */
+  landings: { slug: string; campaign: string | null }[];
   form: { endpoint: string; fields: FormField[] } | null;
   contact: {
     email?: string;
@@ -31,6 +39,16 @@ export interface SiteConfig {
     social: { platform: string; url: string }[];
   };
   privacy: boolean;
+}
+
+/** A campaign landing page's own text. What it leaves out comes from nowhere: the page shows only these sections. */
+export interface Landing {
+  meta: { title: string; description: string };
+  hero: { promise: string; sub?: string; button: string; second_button?: string; image?: Image };
+  what?: Content['what'];
+  reasons?: Content['reasons'];
+  proof?: Content['proof'];
+  questions?: Content['questions'];
 }
 
 export interface Image {
@@ -62,7 +80,7 @@ export interface Content {
       string
     >
   >;
-  hero: { promise: string; sub?: string; button: string; image?: Image };
+  hero: { promise: string; sub?: string; button: string; second_button?: string; image?: Image };
   what?: { title: string; body: string[] };
   who?: { title: string; body?: string; needs?: string[] };
   reasons?: { title: string; items: { title: string; body: string }[] };
@@ -99,6 +117,8 @@ export interface Content {
       Record<'name' | 'email' | 'phone' | 'company' | 'message' | 'send' | 'sending' | 'sent' | 'failed' | 'consent', string>
     >;
   };
-  footer?: { rights?: string; privacy?: string };
+  footer?: { rights?: string; privacy?: string; links?: { label: string; url: string }[] };
+  /** The text of each campaign landing page, by its slug. */
+  landings?: Record<string, Landing>;
   privacy?: { title: string };
 }

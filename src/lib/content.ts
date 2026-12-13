@@ -3,6 +3,8 @@ import { site } from './site';
 import { pageUrl } from './url';
 import type { Content, Lang, Offer, PageId } from './types';
 
+const isLink = (value: unknown) => typeof value === 'string' && (/^https?:\/\/\S+$/i.test(value) || /^\/(?!\/)\S*$/.test(value));
+
 const files = import.meta.glob<Content>('../content/*.json', { eager: true, import: 'default' });
 
 export function content(lang: Lang): Content {
@@ -16,6 +18,19 @@ export function content(lang: Lang): Content {
     // A listed pricing or comparison page needs what it shows.
     site.kind === 'full_site' && site.pages.includes('pricing') && !found.pricing?.plans?.length && 'pricing.plans',
     site.kind === 'full_site' && site.pages.includes('compare') && !found.compare?.rows?.length && 'compare.rows',
+    site.second_action && !found.hero?.second_button && 'hero.second_button',
+    (found.footer?.links ?? []).some((link) => !link?.label?.trim() || !isLink(link?.url)) &&
+      'footer.links (each with a "label" and a "url" that is a full link or a path such as "/terms/")',
+    ...site.landings.flatMap(({ slug }) => {
+      const page = found.landings?.[slug];
+      return [
+        !page?.meta?.title && `landings.${slug}.meta.title`,
+        !page?.meta?.description && `landings.${slug}.meta.description`,
+        !page?.hero?.promise && `landings.${slug}.hero.promise`,
+        !page?.hero?.button && `landings.${slug}.hero.button`,
+        site.second_action && !page?.hero?.second_button && `landings.${slug}.hero.second_button`,
+      ];
+    }),
   ].filter(Boolean);
   if (missing.length > 0) throw new Error(`src/content/${lang}.json needs: ${missing.join(', ')}.`);
   return found;
@@ -27,11 +42,33 @@ export const displayName = (t: Content): string => t.name?.trim() || site.name;
 export const displayAddress = (t: Content): string | undefined =>
   site.contact.address ? t.contact?.address?.trim() || site.contact.address : undefined;
 
-/** Every page this site has, privacy included. */
+/** Every page this site has, privacy and the campaign landing pages included. */
 export function sitePages(): PageId[] {
   const pages: PageId[] = site.kind === 'full_site' ? [...site.pages] : ['home'];
   if (site.privacy) pages.push('privacy');
+  pages.push(...site.landings.map((landing) => landing.slug));
   return pages;
+}
+
+/** A campaign landing page: one goal, no menu, its own text. */
+export const isLanding = (page: PageId): boolean => site.landings.some((landing) => landing.slug === page);
+
+/** The text of a campaign landing page, with the site's name, menu labels, contact text and footer around it. */
+export function landingContent(t: Content, slug: string): Content {
+  const page = t.landings![slug]!;
+  return {
+    name: t.name,
+    nav: t.nav,
+    meta: { ...t.meta, pages: { ...t.meta.pages, [slug]: page.meta } },
+    hero: page.hero,
+    what: page.what,
+    reasons: page.reasons,
+    proof: page.proof,
+    questions: page.questions,
+    contact: t.contact,
+    footer: t.footer,
+    privacy: t.privacy,
+  };
 }
 
 export const hasItems = <T>(section?: { items?: T[] } | null): section is { items: T[] } & object =>
@@ -62,11 +99,17 @@ export function contactUrl(lang: Lang): string {
     : pageUrl(lang, 'home', 'contact');
 }
 
-/** The single action of the site: its own contact section, or a link out to book / open the app. */
-export function action(lang: Lang): { href: string; external: boolean } {
-  if ((site.action.kind === 'book' || site.action.kind === 'open_app') && site.action.url) {
-    return { href: site.action.url, external: true };
+/**
+ * Where a button leads: the site's own contact section, or a link out to book / open the app. "second" is the
+ * quieter second button (second_action), when the site has one.
+ */
+export function action(lang: Lang, which: 'main' | 'second' = 'main', page?: PageId): { href: string; external: boolean } {
+  const chosen = which === 'second' ? site.second_action ?? site.action : site.action;
+  if ((chosen.kind === 'book' || chosen.kind === 'open_app') && chosen.url) {
+    return { href: chosen.url, external: true };
   }
+  // A campaign landing page keeps its visitor: its contact section is on the page itself.
+  if (page && isLanding(page)) return { href: '#contact', external: false };
   return { href: contactUrl(lang), external: false };
 }
 
