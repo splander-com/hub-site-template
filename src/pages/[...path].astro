@@ -2,7 +2,7 @@
 // The only page route. It builds every page of every language from site.config.json:
 // the main language at "/", the second at "/<lang>/".
 import Base from '../layouts/Base.astro';
-import { content, sitePages } from '../lib/content';
+import { content, isLanding, landingContent, sitePages } from '../lib/content';
 import { site } from '../lib/site';
 import { pagePath } from '../lib/url';
 import type { Lang, PageId } from '../lib/types';
@@ -32,7 +32,8 @@ interface Props {
 }
 
 const { lang, page } = Astro.props;
-const t = content(lang);
+const landing = isLanding(page);
+const t = landing ? landingContent(content(lang), page) : content(lang);
 ---
 
 <Base lang={lang} page={page} t={t}>
@@ -45,4 +46,5 @@ const t = content(lang);
   {page === 'about' && <AboutPage lang={lang} t={t} />}
   {page === 'contact' && <ContactPage lang={lang} t={t} />}
   {page === 'privacy' && <PrivacyPage lang={lang} t={t} />}
+  {landing && <Landing lang={lang} t={t} page={page} />}
 </Base>

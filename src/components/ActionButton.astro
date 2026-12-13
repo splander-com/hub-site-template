@@ -1,16 +1,23 @@
 ---
-// The site's one action: its own contact section, or a link out to book / open the app.
+// One of the site's buttons: its own contact section, or a link out to book / open the app. "second" is the quieter
+// second button (second_action in site.config.json).
 import { action } from '../lib/content';
-import type { Lang } from '../lib/types';
+import type { Lang, PageId } from '../lib/types';
 
 interface Props {
   lang: Lang;
   label: string;
   inverse?: boolean;
+  which?: 'main' | 'second';
+  page?: PageId;
 }
 
-const { lang, label, inverse = false } = Astro.props;
-const { href, external } = action(lang);
+const { lang, label, inverse = false, which = 'main', page } = Astro.props;
+const { href, external } = action(lang, which, page);
 ---
 
-<a class:list={['button', { 'button--inverse': inverse }]} href={href} rel={external ? 'noopener' : undefined}>{label}</a>
+<a
+  class:list={['button', { 'button--inverse': inverse && which === 'main', 'button--secondary': which === 'second', 'button--secondary-inverse': inverse && which === 'second' }]}
+  href={href}
+  rel={external ? 'noopener' : undefined}>{label}</a
+>

@@ -1,0 +1,27 @@
+---
+// The site's button, and its second one next to it when the site has one (second_action and hero.second_button).
+import ActionButton from './ActionButton.astro';
+import { site } from '../lib/site';
+import type { Content, Lang, PageId } from '../lib/types';
+
+interface Props {
+  lang: Lang;
+  t: Content;
+  inverse?: boolean;
+  page?: PageId;
+}
+
+const { lang, t, inverse = false, page } = Astro.props;
+const second = site.second_action && t.hero.second_button;
+---
+
+{
+  second ? (
+    <div class="buttons">
+      <ActionButton lang={lang} label={t.hero.button} inverse={inverse} page={page} />
+      <ActionButton lang={lang} label={t.hero.second_button!} inverse={inverse} which="second" page={page} />
+    </div>
+  ) : (
+    <ActionButton lang={lang} label={t.hero.button} inverse={inverse} page={page} />
+  )
+}

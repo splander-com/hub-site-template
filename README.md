@@ -63,6 +63,9 @@ A later text change is a small diff in one `src/content/<lang>.json`.
   "logo": "/images/logo.png",           // or null: then the name is shown as text
   "share_image": "/images/hero.jpg",    // or null
   "action": { "kind": "contact", "url": null }, // contact | waitlist | book | open_app
+  "second_action": null,                // or { "kind": "book", "url": "https://…" }: a quieter second button
+  "favicon": null,                      // or "/images/icon.png": else the first letter of the name
+  "landings": [],                       // or [{ "slug": "switch-from-x", "campaign": "spring-launch" }]
   "form": { "endpoint": "https://hub.example.com/api/forms/abc123", "fields": ["name", "email", "message"] }, // or null
   "contact": {                          // every field optional
     "email": "a@b.co",
@@ -90,6 +93,9 @@ The file itself is plain JSON: no comments.
 | `logo` | A path under `public/` (`/images/logo.png`) or `null`. |
 | `share_image` | The picture for link previews (Open Graph and Twitter), or `null`. |
 | `action` | The one thing the site asks a visitor to do. `contact` and `waitlist` lead to the site's own contact section or page. `book` and `open_app` need a full `url` and link out to it. |
+| `second_action` | Optional. A second, quieter button next to the first, wherever the first appears (hero, closing band), such as "Talk to sales" beside "Start free". Same kinds as `action`; it must lead somewhere else: at most one of the two is `contact` or `waitlist`, and two links out need two different `url`s. Its words are `hero.second_button`. |
+| `favicon` | Optional. The browser-tab icon: a picture under `public/` (`/images/icon.png`, square, 64 px or more; PNG, SVG or ICO). Left out or `null`: the first letter of `name` on `primary`. |
+| `landings` | Optional, up to 10. A campaign landing page each, at `/<slug>/` (and `/<lang>/<slug>/`): one goal, no menu, its own text in `landings.<slug>` of each content file. `slug` is lowercase letters, digits and hyphens, and can't be a page name, a language or `images`. `campaign` is the campaign it serves (Splander Hub's campaign key), or `null`. The pages are in the sitemap but not in the menu. |
 | `form` | `{ "endpoint": "https://…", "fields": [...] }` or `null`. With `null` no form is rendered, only the contact details. `fields` are the ones the form shows, from `name`, `email`, `phone`, `company`, `message`, and must include `email`. They must be exactly the fields of the lead form behind the endpoint: Splander Hub refuses a field its form doesn't have. Left out, they are `name`, `email`, `message`, or `name`, `email` for a waitlist. Name, email and message are required in the form; phone and company are optional. |
 | `contact` | Shown in the contact section and the footer. Only filled-in fields appear. `social[].platform` is shown as the link text with a capital first letter (`instagram` → Instagram). |
 | `privacy` | `true` builds a privacy page and links it in the footer. It must be `true` when `form` is set, and it needs `contact.email`. |
@@ -122,8 +128,18 @@ The build stops with a list of what is wrong when the file breaks one of these r
                "form": { "name": "Name", "email": "Email", "phone": "Phone", "message": "Message", "send": "Send",
                          "sending": "Sending…", "sent": "Thank you. We'll be in touch.",
                          "failed": "That didn't send. Try again, or write to us directly.", "consent": "…" } },
-  "footer": { "rights": "…", "privacy": "Privacy" },
-  "privacy": { "title": "Privacy" }
+  "footer": { "rights": "…", "privacy": "Privacy", "links": [{ "label": "Terms", "url": "https://…" }] }, // links optional
+  "privacy": { "title": "Privacy" },
+  "landings": {                                                              // one per slug in "landings"
+    "switch-from-x": {
+      "meta": { "title": "…", "description": "…" },
+      "hero": { "promise": "…", "sub": "…", "button": "…", "second_button": "…", "image": { "src": "…", "alt": "…" } },
+      "what": { "title": "…", "body": ["…"] },                               // what, reasons, proof, questions optional
+      "reasons": { "title": "…", "items": [{ "title": "…", "body": "…" }] },
+      "proof": { "title": "…", "items": [{ "quote": "…", "by": "…" }] },
+      "questions": { "title": "…", "items": [{ "q": "…", "a": "…" }] }
+    }
+  }
 }
 ```
 
@@ -139,6 +155,13 @@ Rules:
   say what the picture shows; the build fails on an empty one. A picture that is named but is not in `public/`
   fails the build too.
 - `offers.items[].id` must be unique; it becomes the element id `offer-<id>`.
+- With `second_action` in the config, `hero.second_button` is required, and so is `second_button` in each landing
+  page's `hero`.
+- `footer.links`: each has a `label` and a `url` that is a full link or a path such as `/terms/` (which must be a page
+  of the site). They sit next to the privacy link, on every page, landing pages included.
+- Each slug in the config's `landings` needs `landings.<slug>` with `meta.title`, `meta.description`, `hero.promise`
+  and `hero.button`. The page shows only its own sections (no offers, no menu); it ends with the contact section when
+  either button leads there, and with the buttons again otherwise. Its contact buttons stay on the page (`#contact`).
 
 ### Optional fields this template adds
 
@@ -262,7 +285,7 @@ It reads `dist/` and `site.config.json`, prints every problem, and exits with 1 
   the other side, or a missing or wrong `x-default`
 - `noindex` in the config disagreeing with the pages or with `robots.txt`; a `robots.txt` that does not name an
   existing sitemap
-- on a landing page: a `<nav>`, or a link to another site that is not the action's `url`
+- on a landing page (the kind, or one in `landings`): a `<nav>`, or a link to another site that is not a button's `url` or one of `footer.links`; and a page in `landings` that was not built
 
 It warns, without failing, about a font with no Hebrew letters on a Hebrew site, and about `robots.txt` under a
 base path.

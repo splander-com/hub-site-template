@@ -2,9 +2,9 @@
 import ActionButton from './ActionButton.astro';
 import ContactDetails from './ContactDetails.astro';
 import ContactForm from './ContactForm.astro';
-import { action, hasForm } from '../lib/content';
+import { action, hasForm, isLanding } from '../lib/content';
 import { site } from '../lib/site';
-import type { Content, Lang } from '../lib/types';
+import type { Content, Lang, PageId } from '../lib/types';
 
 interface Props {
   lang: Lang;
@@ -13,12 +13,13 @@ interface Props {
   tint?: boolean;
   /** h1 when this section opens a page of its own. */
   level?: 'h1' | 'h2';
+  page?: PageId;
 }
 
-const { lang, t, id, tint = false, level: Heading = 'h2' } = Astro.props;
+const { lang, t, id, tint = false, level: Heading = 'h2', page } = Astro.props;
 const contact = t.contact;
 const showForm = hasForm();
-const landing = site.kind === 'landing_page';
+const landing = site.kind === 'landing_page' || (page !== undefined && isLanding(page));
 ---
 
 {

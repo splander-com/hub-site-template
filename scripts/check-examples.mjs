@@ -122,6 +122,42 @@ try {
     const broken = run('check:site');
     record('  check:site fails when the picture is missing from dist/', !broken.ok && broken.output.includes(based));
   }
+
+  // 4. A second button, the site's own favicon, footer links and a campaign landing page, under the base path.
+  const more = JSON.parse(read('examples/full-site.github-pages.site.config.json'));
+  more.second_action = { kind: 'contact', url: null };
+  more.favicon = src;
+  more.landings = [{ slug: 'spring-retreat', campaign: 'spring' }];
+  writeFileSync(at('site.config.json'), JSON.stringify(more, null, 2));
+  for (const lang of more.languages) {
+    const content = JSON.parse(originals.get(`src/content/${lang}.json`));
+    content.hero.second_button = lang === 'he' ? 'דברו איתנו' : 'Talk to us';
+    content.footer = { ...content.footer, links: [{ label: 'Terms', url: 'https://example.com/terms' }] };
+    content.landings = {
+      'spring-retreat': {
+        meta: { title: 'Spring retreat', description: 'Three days of yoga in the hills.' },
+        hero: { promise: 'Three quiet days in spring.', button: 'Book a place', second_button: lang === 'he' ? 'שאלות' : 'Ask a question' },
+        reasons: { title: 'Why come', items: [{ title: 'Small group', body: 'Twelve people at most.' }] },
+      },
+    };
+    writeFileSync(at(`src/content/${lang}.json`), JSON.stringify(content, null, 2));
+  }
+  writeFileSync(at(picture), png(40, 30, [47, 93, 80]));
+  if (buildAndCheck('a second button, a favicon, footer links and a campaign landing page')) {
+    const home = read('dist/index.html');
+    const landing = read('dist/spring-retreat/index.html');
+    const expectations = [
+      [home.includes('button--secondary') && home.includes('Talk to us'), 'the home page has the second button'],
+      [home.includes(`rel="icon" href="${more.base}${src}"`), `the favicon is ${more.base}${src}`],
+      [home.includes('href="https://example.com/terms"'), 'the footer links to the terms'],
+      [!home.includes('spring-retreat'), 'the landing page is not in the menu'],
+      [landing.includes('Three quiet days in spring.') && !landing.includes('<nav'), 'the landing page has its promise and no menu'],
+      [landing.includes('href="#contact"') && landing.includes('id="contact"'), 'its contact button stays on the page'],
+      [existsSync(at('dist/he/spring-retreat/index.html')), 'the Hebrew landing page is built'],
+      [read('dist/sitemap-0.xml').includes('/spring-retreat/'), 'the sitemap lists it'],
+    ];
+    for (const [ok, what] of expectations) record(`  ${what}`, Boolean(ok));
+  }
 } finally {
   restore();
 }

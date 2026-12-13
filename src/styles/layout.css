@@ -183,3 +183,12 @@
   justify-content: space-between;
   gap: 0.5rem 2rem;
 }
+
+.site-footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
